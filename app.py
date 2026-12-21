@@ -174,92 +174,41 @@ header[data-testid="stHeader"] {
 ========================================= */
 
 .hero {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(33,212,253,.14), transparent 30%),
+        linear-gradient(110deg,#142F49,#102238);
+    border: 1px solid #315775;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.20);
     position: relative;
     overflow: hidden;
-    isolation: isolate;
-    background:
-        radial-gradient(
-            ellipse at 88% 5%,
-            rgba(67,223,255,0.20),
-            transparent 38%
-        ),
-        radial-gradient(
-            ellipse at 5% 100%,
-            rgba(40,95,194,0.18),
-            transparent 45%
-        ),
-        linear-gradient(
-            115deg,
-            #142F49 0%,
-            #102238 55%,
-            #0B1B2D 100%
-        );
-    border: 1px solid rgba(67,223,255,0.28);
-    border-radius: 18px;
-    padding: 34px 36px;
-    margin-bottom: 28px;
-    box-shadow:
-        0 15px 40px rgba(0,0,0,0.24),
-        inset 0 1px 0 rgba(255,255,255,0.06);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(
-        180deg,
-        #43DFFF,
-        #3978F6,
-        #43DFFF
-    );
-    z-index: -1;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 230px;
-    height: 230px;
-    right: -80px;
-    top: -115px;
-    border: 1px solid rgba(67,223,255,0.12);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 25px rgba(67,223,255,0.025),
-        0 0 0 55px rgba(67,223,255,0.02);
-    pointer-events: none;
 }
 
 .hero-kicker {
     color: #43DFFF !important;
     font-size: 10px;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 14px;
+    margin-bottom: 9px;
 }
 
 .hero h1 {
     font-family: 'Space Grotesk', sans-serif;
     color: #FFFFFF !important;
-    font-size: clamp(32px, 3.2vw, 44px);
-    letter-spacing: -1.8px;
-    line-height: 1.15;
+    font-size: 31px;
+    letter-spacing: -1px;
     margin: 0;
     font-weight: 700;
 }
 
 .hero p {
-    color: #C2D5E7 !important;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 13px 0 0 0;
-    max-width: 800px;
-    font-weight: 400;
+    color: #D0DFED !important;
+    font-size: 13px;
+    margin: 9px 0 0 0;
+    max-width: 750px;
 }
 
 .section-title {
