@@ -5,9 +5,9 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 
-# =========================================================
+# ============================================================
 # URBANPULSE | URBAN INFRASTRUCTURE INTELLIGENCE PLATFORM
-# =========================================================
+# ============================================================
 
 st.set_page_config(
     page_title="UrbanPulse | Intelligence Platform",
@@ -16,7 +16,9 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ------------------------- CONFIG -------------------------
+# ============================================================
+# FILE PATHS
+# ============================================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -28,13 +30,6 @@ PRIORITY_PATH = os.path.join(
     BASE_DIR, "outputs", "maintenance_priority_scores.csv"
 )
 
-BG = "#080F1B"
-PANEL = "#101C2C"
-CYAN = "#21D4FD"
-BLUE = "#4776E6"
-MUTED = "#8495AA"
-TEXT = "#EAF3FC"
-
 ASSET_COLORS = {
     "Roads & Pavements": "#21D4FD",
     "Traffic Signals": "#4776E6",
@@ -44,25 +39,52 @@ ASSET_COLORS = {
     "Road Signage": "#F472B6"
 }
 
-# --------------------------- CSS --------------------------
+# ============================================================
+# PREMIUM SMART CITY DESIGN SYSTEM
+# ============================================================
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+:root {
+    --background: #080F1B;
+    --surface: #14263A;
+    --surface-light: #192F46;
+    --border: #31506C;
+    --cyan: #43DFFF;
+    --white: #FFFFFF;
+    --text: #D6E2EE;
+    --muted: #AFC1D3;
+}
+
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
+    color: var(--text);
 }
 
 .stApp {
     background:
-        radial-gradient(ellipse at 80% 0%, rgba(31, 111, 180, 0.13), transparent 35%),
-        #080F1B;
-    color: #EAF3FC;
+        radial-gradient(ellipse at 15% 10%, rgba(0,180,255,.14), transparent 32%),
+        radial-gradient(ellipse at 90% 30%, rgba(67,97,238,.12), transparent 35%),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 59px,
+            rgba(44,151,201,.035) 60px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 59px,
+            rgba(44,151,201,.035) 60px
+        ),
+        linear-gradient(135deg, #091525, #080F1B 60%, #0C1A2B);
+    color: var(--white);
 }
 
 header[data-testid="stHeader"] {
-    background: rgba(8, 15, 27, 0.9);
+    background: rgba(8,15,27,.88);
 }
 
 .block-container {
@@ -72,12 +94,16 @@ header[data-testid="stHeader"] {
 }
 
 [data-testid="stSidebar"] {
-    background: #0B1523;
-    border-right: 1px solid #1C3046;
+    background: linear-gradient(180deg,#0D1B2C,#091321);
+    border-right: 1px solid #29435D;
 }
 
 [data-testid="stSidebar"] > div:first-child {
     padding-top: 1.5rem;
+}
+
+[data-testid="stSidebar"] * {
+    color: #E8F2FC;
 }
 
 .brand {
@@ -85,15 +111,15 @@ header[data-testid="stHeader"] {
     font-size: 27px;
     font-weight: 700;
     letter-spacing: -1.2px;
-    color: #F4FAFF;
+    color: #FFFFFF !important;
 }
 
 .brand span {
-    color: #21D4FD;
+    color: #43DFFF !important;
 }
 
 .brand-caption {
-    color: #71869D;
+    color: #A6B9CC !important;
     font-size: 10px;
     letter-spacing: 2.4px;
     text-transform: uppercase;
@@ -101,41 +127,29 @@ header[data-testid="stHeader"] {
 }
 
 .sidebar-label {
-    color: #647B94;
+    color: #8CA8C2 !important;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-top: 28px;
+    margin-top: 25px;
     margin-bottom: 10px;
 }
 
 .hero {
     background:
-        linear-gradient(110deg, rgba(17, 43, 68, .98), rgba(11, 25, 42, .96)),
-        #10243A;
-    border: 1px solid #23415B;
+        radial-gradient(circle at 90% 10%, rgba(33,212,253,.14), transparent 30%),
+        linear-gradient(110deg,#142F49,#102238);
+    border: 1px solid #315775;
     border-radius: 16px;
     padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.20);
     position: relative;
     overflow: hidden;
-    margin-bottom: 22px;
-}
-
-.hero:after {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    right: -100px;
-    top: -170px;
-    border-radius: 50%;
-    border: 1px solid rgba(33, 212, 253, .16);
-    box-shadow: 0 0 0 35px rgba(33,212,253,.025),
-                0 0 0 70px rgba(33,212,253,.02);
 }
 
 .hero-kicker {
-    color: #21D4FD;
+    color: #43DFFF !important;
     font-size: 10px;
     letter-spacing: 2.5px;
     font-weight: 700;
@@ -145,7 +159,7 @@ header[data-testid="stHeader"] {
 
 .hero h1 {
     font-family: 'Space Grotesk', sans-serif;
-    color: #F5FAFF;
+    color: #FFFFFF !important;
     font-size: 31px;
     letter-spacing: -1px;
     margin: 0;
@@ -153,37 +167,38 @@ header[data-testid="stHeader"] {
 }
 
 .hero p {
-    color: #A6BBD0;
+    color: #D0DFED !important;
     font-size: 13px;
     margin: 9px 0 0 0;
-    max-width: 700px;
+    max-width: 750px;
 }
 
 .section-title {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 19px;
-    color: #F1F7FD;
+    color: #FFFFFF !important;
     font-weight: 600;
     margin: 20px 0 12px 0;
 }
 
 .section-subtitle {
-    color: #8196AC;
+    color: #B7C9D9 !important;
     font-size: 12px;
     margin-top: -8px;
     margin-bottom: 15px;
 }
 
 .kpi-card {
-    background: linear-gradient(145deg, #13253A, #0D1929);
-    border: 1px solid #213B54;
+    background: linear-gradient(145deg,#192F46,#102136);
+    border: 1px solid #31506C;
     border-radius: 13px;
     padding: 17px 18px;
     min-height: 112px;
+    box-shadow: 0 7px 22px rgba(0,0,0,.16);
 }
 
 .kpi-label {
-    color: #8FA5BA;
+    color: #C0D0DF !important;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -193,35 +208,35 @@ header[data-testid="stHeader"] {
 .kpi-value {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 27px;
-    color: #F2F8FE;
+    color: #FFFFFF !important;
     font-weight: 700;
     margin-top: 10px;
     line-height: 1.1;
 }
 
 .kpi-note {
-    color: #21D4FD;
+    color: #43DFFF !important;
     font-size: 10px;
     margin-top: 8px;
 }
 
 .panel {
-    background: #101C2C;
-    border: 1px solid #20364C;
+    background: #14263A;
+    border: 1px solid #31506C;
     border-radius: 13px;
     padding: 18px;
 }
 
 .insight {
-    background: linear-gradient(110deg, #112A40, #102033);
-    border-left: 3px solid #21D4FD;
+    background: linear-gradient(110deg,#15334D,#11283D);
+    border-left: 3px solid #36D9FF;
     border-radius: 8px;
     padding: 15px 17px;
     margin: 10px 0;
 }
 
 .insight-title {
-    color: #21D4FD;
+    color: #43DFFF !important;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -230,82 +245,116 @@ header[data-testid="stHeader"] {
 }
 
 .insight-text {
-    color: #C6D5E4;
+    color: #E5EDF5 !important;
     font-size: 13px;
     line-height: 1.6;
 }
 
 div[data-testid="stMetric"] {
-    background: #101C2C;
-    border: 1px solid #20364C;
+    background: #14263A;
+    border: 1px solid #31506C;
     padding: 15px;
     border-radius: 12px;
 }
 
-div[data-testid="stMetricLabel"] {
-    color: #91A6BA;
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] p {
+    color: #C2D2E2 !important;
 }
 
 div[data-testid="stMetricValue"] {
-    color: #F4FAFF;
+    color: #FFFFFF !important;
     font-family: 'Space Grotesk', sans-serif;
 }
 
-.stSelectbox label, .stMultiSelect label,
-.stTextInput label, .stSlider label {
-    color: #AFC2D5 !important;
+.stSelectbox label,
+.stMultiSelect label,
+.stTextInput label,
+.stSlider label {
+    color: #D4E2EF !important;
     font-size: 12px !important;
 }
 
-.stButton button {
-    background: linear-gradient(100deg, #126A92, #2459A8);
-    color: white;
-    border: 1px solid #287DA5;
+.stSelectbox div[data-baseweb="select"],
+.stMultiSelect div[data-baseweb="select"] {
+    background: #152B40;
+}
+
+.stSelectbox div[data-baseweb="select"] *,
+.stMultiSelect div[data-baseweb="select"] * {
+    color: #FFFFFF !important;
+}
+
+.stTextInput input {
+    background: #14263A !important;
+    color: #FFFFFF !important;
+    border: 1px solid #385873 !important;
+}
+
+.stTextInput input::placeholder {
+    color: #AFC1D3 !important;
+}
+
+.stButton button,
+.stDownloadButton button {
+    background: linear-gradient(100deg,#087FA9,#285FC2);
+    color: #FFFFFF !important;
+    border: 1px solid #3ABFEA;
     border-radius: 8px;
     font-weight: 600;
 }
 
-.stButton button:hover {
-    border-color: #21D4FD;
-    color: #21D4FD;
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background: #126C91;
+    border-color: #63E5FF;
+    color: #FFFFFF !important;
 }
 
 div[data-testid="stDataFrame"] {
-    border: 1px solid #20364C;
+    border: 1px solid #31506C;
     border-radius: 10px;
     overflow: hidden;
 }
 
+[data-testid="stCaptionContainer"] {
+    color: #B7C8D9 !important;
+}
+
+.stRadio label,
+.stRadio p {
+    color: #E1ECF7 !important;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    color: #D6E2EE;
+}
+
+[data-testid="stAlert"] {
+    background: #142A40;
+    color: #F1F6FC;
+    border: 1px solid #31506C;
+}
+
 hr {
-    border-color: #20364C;
+    border-color: #31506C;
 }
 
 .footer {
     text-align: center;
-    color: #536A80;
+    color: #A5B8CA !important;
     font-size: 10px;
     letter-spacing: 1px;
     padding: 30px 0 5px 0;
-}
-
-.status-pill {
-    color: #21D4FD;
-    background: rgba(33,212,253,.09);
-    border: 1px solid rgba(33,212,253,.25);
-    border-radius: 20px;
-    padding: 5px 10px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# =========================================================
+# ============================================================
 # DATA LOADING
-# =========================================================
+# ============================================================
 
 @st.cache_data
 def load_data():
@@ -315,51 +364,56 @@ def load_data():
     if not os.path.exists(PRIORITY_PATH):
         raise FileNotFoundError(f"Missing priority file: {PRIORITY_PATH}")
 
-    df = pd.read_csv(DATA_PATH)
-    priority = pd.read_csv(PRIORITY_PATH)
+    data = pd.read_csv(DATA_PATH)
+    priority_data = pd.read_csv(PRIORITY_PATH)
 
     for col in ["created_date", "closed_date"]:
-        if col in df.columns:
-            df[col] = pd.to_datetime(df[col], errors="coerce")
+        if col in data.columns:
+            data[col] = pd.to_datetime(data[col], errors="coerce")
 
     for col in ["latitude", "longitude", "resolution_hours"]:
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
+        if col in data.columns:
+            data[col] = pd.to_numeric(data[col], errors="coerce")
 
     for col in [
         "total_requests", "open_requests", "open_share",
         "median_resolution_hours", "priority_score"
     ]:
-        if col in priority.columns:
-            priority[col] = pd.to_numeric(
-                priority[col], errors="coerce"
+        if col in priority_data.columns:
+            priority_data[col] = pd.to_numeric(
+                priority_data[col], errors="coerce"
             )
 
-    return df, priority
+    return data, priority_data
 
 
 try:
     df, priority = load_data()
-except Exception as e:
-    st.error(f"Unable to load UrbanPulse data: {e}")
+except Exception as error:
+    st.error(f"Unable to load UrbanPulse data: {error}")
     st.info(
-        "Check that both CSV files exist in the repository's "
-        "data/processed and outputs folders."
+        "Check that the two CSV files exist in the correct repository folders."
     )
     st.stop()
 
 
-# =========================================================
-# HELPERS
-# =========================================================
+# ============================================================
+# REUSABLE FUNCTIONS
+# ============================================================
 
 def closed_mask(data):
     if "status" in data.columns:
-        return data["status"].astype(str).str.lower().str.strip().eq("closed")
+        return (
+            data["status"].astype(str).str.lower().str.strip()
+            .eq("closed")
+        )
+
     if "is_closed" in data.columns:
         return data["is_closed"].fillna(False).astype(bool)
+
     if "closed_date" in data.columns:
         return data["closed_date"].notna()
+
     return pd.Series(False, index=data.index)
 
 
@@ -410,41 +464,44 @@ def chart_style(fig, height=350):
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(
             family="DM Sans",
-            color="#B8C9D9",
+            color="#D4E2EE",
             size=11
         ),
         margin=dict(l=10, r=10, t=30, b=10),
         legend=dict(
             bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#AFC2D5", size=10)
+            font=dict(color="#D4E2EE", size=10)
         ),
         hoverlabel=dict(
-            bgcolor="#13283D",
-            font_color="#FFFFFF"
+            bgcolor="#19334B",
+            font_color="#FFFFFF",
+            bordercolor="#43DFFF"
         )
     )
+
     fig.update_xaxes(
-        gridcolor="#203449",
-        zerolinecolor="#203449"
+        gridcolor="#294158",
+        zerolinecolor="#294158",
+        tickfont=dict(color="#D4E2EE")
     )
+
     fig.update_yaxes(
-        gridcolor="#203449",
-        zerolinecolor="#203449"
+        gridcolor="#294158",
+        zerolinecolor="#294158",
+        tickfont=dict(color="#D4E2EE")
     )
+
     return fig
 
 
-def empty_message(message):
-    st.info(message)
-
-
-# =========================================================
-# SIDEBAR
-# =========================================================
+# ============================================================
+# SIDEBAR NAVIGATION
+# ============================================================
 
 with st.sidebar:
+
     st.markdown("""
-    <div style="padding: 4px 0 18px 0;">
+    <div style="padding:4px 0 18px 0;">
         <div class="brand">URBAN<span>PULSE</span></div>
         <div class="brand-caption">Infrastructure intelligence</div>
     </div>
@@ -478,13 +535,15 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    borough_options = sorted(
-        df["borough"].dropna().astype(str).unique()
-    ) if "borough" in df.columns else []
+    borough_options = (
+        sorted(df["borough"].dropna().astype(str).unique())
+        if "borough" in df.columns else []
+    )
 
-    asset_options = sorted(
-        df["asset_group"].dropna().astype(str).unique()
-    ) if "asset_group" in df.columns else []
+    asset_options = (
+        sorted(df["asset_group"].dropna().astype(str).unique())
+        if "asset_group" in df.columns else []
+    )
 
     selected_boroughs = st.multiselect(
         "Borough",
@@ -501,8 +560,8 @@ with st.sidebar:
     st.markdown("---")
 
     st.markdown("""
-    <div style="font-size:10px;color:#71869D;line-height:1.8;">
-        <b style="color:#21D4FD;">DATA SOURCE</b><br>
+    <div style="font-size:10px;color:#B7C8D9;line-height:1.9;">
+        <b style="color:#43DFFF;">DATA SOURCE</b><br>
         NYC 311 Service Requests<br>
         Dataset: erm2-nwe9<br>
         Historical period: January 2024
@@ -510,9 +569,9 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 
-# =========================================================
-# FILTERED DATA
-# =========================================================
+# ============================================================
+# GLOBAL FILTERS
+# ============================================================
 
 filtered = df.copy()
 
@@ -527,9 +586,14 @@ if "asset_group" in filtered.columns:
     ]
 
 closed = closed_mask(filtered)
-open_count = int((~closed).sum())
+
 total = len(filtered)
-closure_rate = (closed.sum() / total * 100) if total else 0
+total_closed = int(closed.sum())
+open_count = total - total_closed
+
+closure_rate = (
+    total_closed / total * 100 if total else 0
+)
 
 filtered_priority = priority.copy()
 
@@ -544,9 +608,9 @@ if "asset_group" in filtered_priority.columns:
     ]
 
 
-# =========================================================
-# PAGE 1 — CITY COMMAND
-# =========================================================
+# ============================================================
+# PAGE 1: CITY COMMAND
+# ============================================================
 
 if page == "City Command":
 
@@ -560,28 +624,47 @@ if page == "City Command":
     c1, c2, c3, c4 = st.columns(4)
 
     with c1:
-        kpi_card("Infrastructure requests", fmt_num(total), "Filtered records")
+        kpi_card(
+            "Infrastructure requests",
+            fmt_num(total),
+            "Filtered records"
+        )
 
     with c2:
-        kpi_card("Open requests", fmt_num(open_count), "Not marked closed")
+        kpi_card(
+            "Open requests",
+            fmt_num(open_count),
+            "Not marked closed"
+        )
 
     with c3:
-        kpi_card("Closure rate", fmt_pct(closure_rate), "Based on request status")
+        kpi_card(
+            "Closure rate",
+            fmt_pct(closure_rate),
+            "Based on request status"
+        )
 
     with c4:
+        categories = (
+            filtered["asset_group"].nunique()
+            if "asset_group" in filtered.columns else 0
+        )
         kpi_card(
             "Asset categories",
-            str(filtered["asset_group"].nunique())
-            if "asset_group" in filtered.columns else "—",
+            str(categories),
             "Infrastructure groups"
         )
 
-    section("Operational overview", "Infrastructure distribution and service demand")
+    section(
+        "Operational overview",
+        "Infrastructure distribution and service demand"
+    )
 
     left, right = st.columns([1.45, 1])
 
     with left:
         if "asset_group" in filtered.columns:
+
             asset_counts = (
                 filtered.groupby("asset_group")
                 .size()
@@ -618,6 +701,7 @@ if page == "City Command":
 
     with right:
         if "borough" in filtered.columns:
+
             borough_counts = (
                 filtered.groupby("borough")
                 .size()
@@ -642,8 +726,11 @@ if page == "City Command":
             )
 
             fig.update_layout(
-                showlegend=True,
-                legend=dict(orientation="h", y=-0.15)
+                legend=dict(
+                    orientation="h",
+                    y=-0.15,
+                    font=dict(color="#D4E2EE")
+                )
             )
 
             st.plotly_chart(
@@ -651,7 +738,10 @@ if page == "City Command":
                 use_container_width=True
             )
 
-    section("Priority intelligence", "Highest-ranked borough and asset combinations")
+    section(
+        "Priority intelligence",
+        "Highest-ranked borough and asset combinations"
+    )
 
     if not filtered_priority.empty:
         top_priority = filtered_priority.sort_values(
@@ -663,22 +753,24 @@ if page == "City Command":
             use_container_width=True,
             hide_index=True
         )
+    else:
+        st.info("No priority records match the current filters.")
 
     st.markdown("""
     <div class="insight">
         <div class="insight-title">Operational interpretation</div>
         <div class="insight-text">
         Maintenance priority scores combine request volume, open-request
-        share and median recorded resolution time. They are relative
+        share and median recorded resolution time. They represent relative
         review priorities, not predictions of physical infrastructure failure.
         </div>
     </div>
     """, unsafe_allow_html=True)
 
 
-# =========================================================
-# PAGE 2 — GEOSPATIAL INTELLIGENCE
-# =========================================================
+# ============================================================
+# PAGE 2: GEOSPATIAL INTELLIGENCE
+# ============================================================
 
 elif page == "Geospatial Intelligence":
 
@@ -691,9 +783,8 @@ elif page == "Geospatial Intelligence":
 
     map_data = filtered.copy()
 
-    required = {"latitude", "longitude"}
+    if {"latitude", "longitude"}.issubset(map_data.columns):
 
-    if required.issubset(map_data.columns):
         map_data = map_data.dropna(
             subset=["latitude", "longitude"]
         )
@@ -703,37 +794,63 @@ elif page == "Geospatial Intelligence":
             & map_data["longitude"].between(-74.3, -73.6)
         ]
 
+    else:
+        map_data = pd.DataFrame()
+
     m1, m2, m3 = st.columns(3)
 
     with m1:
-        kpi_card("Mapped requests", fmt_num(len(map_data)), "Valid NYC coordinates")
+        kpi_card(
+            "Mapped requests",
+            fmt_num(len(map_data)),
+            "Valid NYC coordinates"
+        )
 
     with m2:
+        boroughs_mapped = (
+            map_data["borough"].nunique()
+            if "borough" in map_data.columns else 0
+        )
         kpi_card(
             "Boroughs represented",
-            str(map_data["borough"].nunique())
-            if "borough" in map_data.columns else "—",
+            str(boroughs_mapped),
             "Within current filters"
         )
 
     with m3:
-        coverage = (len(map_data) / len(filtered) * 100) if len(filtered) else 0
-        kpi_card("Coordinate coverage", fmt_pct(coverage), "Of filtered records")
+        coverage = (
+            len(map_data) / len(filtered) * 100
+            if len(filtered) else 0
+        )
+        kpi_card(
+            "Coordinate coverage",
+            fmt_pct(coverage),
+            "Of filtered records"
+        )
 
-    section("Infrastructure location map", "Each point represents a reported service request")
+    section(
+        "Infrastructure location map",
+        "Each point represents a reported service request"
+    )
 
     if not map_data.empty:
+
         color_field = (
-            "asset_group" if "asset_group" in map_data.columns
+            "asset_group"
+            if "asset_group" in map_data.columns
             else None
         )
 
         hover_fields = [
-            c for c in [
-                "borough", "asset_group", "complaint_type",
-                "status", "created_date", "incident_zip"
+            col for col in [
+                "borough",
+                "asset_group",
+                "complaint_type",
+                "status",
+                "created_date",
+                "incident_zip"
             ]
-            if c in map_data.columns
+            if col in map_data.columns
         ]
 
         fig = px.scatter_map(
@@ -741,8 +858,11 @@ elif page == "Geospatial Intelligence":
             lat="latitude",
             lon="longitude",
             color=color_field,
-            hover_name="complaint_type"
-            if "complaint_type" in map_data.columns else None,
+            hover_name=(
+                "complaint_type"
+                if "complaint_type" in map_data.columns
+                else None
+            ),
             hover_data=hover_fields,
             color_discrete_map=ASSET_COLORS,
             zoom=9.4,
@@ -751,26 +871,34 @@ elif page == "Geospatial Intelligence":
             opacity=0.72
         )
 
-        fig.update_traces(marker=dict(size=7))
+        fig.update_traces(
+            marker=dict(size=7)
+        )
 
         fig.update_layout(
             height=650,
             paper_bgcolor="rgba(0,0,0,0)",
             margin=dict(l=0, r=0, t=5, b=0),
             legend=dict(
-                bgcolor="rgba(10,20,35,.8)",
-                font=dict(color="#EAF3FC")
+                bgcolor="rgba(10,20,35,.85)",
+                font=dict(color="#FFFFFF")
             )
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
 
     else:
-        empty_message("No valid coordinates available for the selected filters.")
+        st.info(
+            "No valid coordinates are available for the selected filters."
+        )
 
     section("Geographic demand profile")
 
-    if "borough" in filtered.columns:
+    if {"borough", "asset_group"}.issubset(filtered.columns):
+
         borough_asset = (
             filtered.groupby(["borough", "asset_group"])
             .size()
@@ -797,9 +925,9 @@ elif page == "Geospatial Intelligence":
         )
 
 
-# =========================================================
-# PAGE 3 — INFRASTRUCTURE ANALYTICS
-# =========================================================
+# ============================================================
+# PAGE 3: INFRASTRUCTURE ANALYTICS
+# ============================================================
 
 elif page == "Infrastructure Analytics":
 
@@ -813,12 +941,11 @@ elif page == "Infrastructure Analytics":
     section("Asset category analysis")
 
     if "asset_group" in filtered.columns:
+
         asset_summary = (
             filtered.groupby("asset_group")
-            .agg(
-                total_requests=("asset_group", "size")
-            )
-            .reset_index()
+            .size()
+            .reset_index(name="total_requests")
             .sort_values("total_requests", ascending=False)
         )
 
@@ -831,7 +958,9 @@ elif page == "Infrastructure Analytics":
             text="total_requests"
         )
 
-        fig.update_traces(textposition="outside")
+        fig.update_traces(
+            textposition="outside"
+        )
 
         fig.update_layout(
             showlegend=False,
@@ -847,6 +976,7 @@ elif page == "Infrastructure Analytics":
     section("Borough × infrastructure matrix")
 
     if {"borough", "asset_group"}.issubset(filtered.columns):
+
         matrix = pd.crosstab(
             filtered["borough"],
             filtered["asset_group"]
@@ -859,11 +989,11 @@ elif page == "Infrastructure Analytics":
             color_continuous_scale=[
                 "#102033", "#126A92", "#21D4FD"
             ],
-            labels=dict(
-                x="Infrastructure category",
-                y="Borough",
-                color="Requests"
-            )
+            labels={
+                "x": "Infrastructure category",
+                "y": "Borough",
+                "color": "Requests"
+            }
         )
 
         fig.update_layout(height=390)
@@ -881,33 +1011,41 @@ elif page == "Infrastructure Analytics":
     section("Infrastructure summary")
 
     if "asset_group" in filtered.columns:
+
         summary = (
             filtered.groupby("asset_group")
-            .agg(total_requests=("asset_group", "size"))
-            .reset_index()
+            .size()
+            .reset_index(name="total_requests")
         )
 
         if "status" in filtered.columns:
+
             closed_by_asset = (
                 filtered.assign(_closed=closed)
                 .groupby("asset_group")["_closed"]
                 .sum()
                 .reset_index(name="closed_requests")
             )
+
             summary = summary.merge(
-                closed_by_asset, on="asset_group", how="left"
+                closed_by_asset,
+                on="asset_group",
+                how="left"
             )
 
         st.dataframe(
-            summary.sort_values("total_requests", ascending=False),
+            summary.sort_values(
+                "total_requests",
+                ascending=False
+            ),
             use_container_width=True,
             hide_index=True
         )
 
 
-# =========================================================
-# PAGE 4 — MAINTENANCE COMMAND
-# =========================================================
+# ============================================================
+# PAGE 4: MAINTENANCE COMMAND
+# ============================================================
 
 elif page == "Maintenance Command":
 
@@ -919,45 +1057,67 @@ elif page == "Maintenance Command":
     )
 
     if filtered_priority.empty:
-        empty_message("No priority combinations match the selected filters.")
+
+        st.info(
+            "No priority combinations match the selected filters."
+        )
+
     else:
-        high_count = (
-            filtered_priority["priority_level"].astype(str).str.lower()
-            .eq("high").sum()
-            if "priority_level" in filtered_priority.columns else 0
-        )
 
-        medium_count = (
-            filtered_priority["priority_level"].astype(str).str.lower()
-            .eq("medium").sum()
-            if "priority_level" in filtered_priority.columns else 0
-        )
+        high_count = 0
+        medium_count = 0
+        monitor_count = 0
 
-        monitor_count = (
-            filtered_priority["priority_level"].astype(str).str.lower()
-            .eq("monitor").sum()
-            if "priority_level" in filtered_priority.columns else 0
-        )
+        if "priority_level" in filtered_priority.columns:
+
+            levels = (
+                filtered_priority["priority_level"]
+                .astype(str).str.lower().str.strip()
+            )
+
+            high_count = int(levels.eq("high").sum())
+            medium_count = int(levels.eq("medium").sum())
+            monitor_count = int(levels.eq("monitor").sum())
 
         a, b, c = st.columns(3)
 
         with a:
-            kpi_card("High priority", str(high_count), "Review combinations")
+            kpi_card(
+                "High priority",
+                str(high_count),
+                "Review combinations"
+            )
 
         with b:
-            kpi_card("Medium priority", str(medium_count), "Review combinations")
+            kpi_card(
+                "Medium priority",
+                str(medium_count),
+                "Review combinations"
+            )
 
         with c:
-            kpi_card("Monitor", str(monitor_count), "Review combinations")
+            kpi_card(
+                "Monitor",
+                str(monitor_count),
+                "Review combinations"
+            )
 
-        section("Priority ranking", "Sorted by the calculated priority score")
+        section(
+            "Priority ranking",
+            "Sorted by the calculated priority score"
+        )
 
         ranked = filtered_priority.sort_values(
-            "priority_score", ascending=False
+            "priority_score",
+            ascending=False
+        )
+
+        plot_data = ranked.head(15).sort_values(
+            "priority_score"
         )
 
         fig = px.bar(
-            ranked.head(15).sort_values("priority_score"),
+            plot_data,
             x="priority_score",
             y="borough",
             color="priority_level",
@@ -984,13 +1144,17 @@ elif page == "Maintenance Command":
         section("Maintenance review queue")
 
         display_cols = [
-            c for c in [
-                "borough", "asset_group", "total_requests",
-                "open_requests", "open_share",
-                "median_resolution_hours", "priority_score",
+            col for col in [
+                "borough",
+                "asset_group",
+                "total_requests",
+                "open_requests",
+                "open_share",
+                "median_resolution_hours",
+                "priority_score",
                 "priority_level"
             ]
-            if c in ranked.columns
+            if col in ranked.columns
         ]
 
         st.dataframe(
@@ -999,18 +1163,16 @@ elif page == "Maintenance Command":
             hide_index=True
         )
 
-        csv = ranked.to_csv(index=False).encode("utf-8")
-
         st.download_button(
             "Download maintenance priority report",
-            data=csv,
+            data=ranked.to_csv(index=False).encode("utf-8"),
             file_name="urbanpulse_maintenance_priority.csv",
             mime="text/csv"
         )
 
         st.markdown("""
         <div class="insight">
-            <div class="insight-title">How the priority score works</div>
+            <div class="insight-title">Priority score methodology</div>
             <div class="insight-text">
                 Volume score: 40% &nbsp; | &nbsp;
                 Open-request share: 30% &nbsp; | &nbsp;
@@ -1024,9 +1186,9 @@ elif page == "Maintenance Command":
         """, unsafe_allow_html=True)
 
 
-# =========================================================
-# PAGE 5 — SERVICE PERFORMANCE
-# =========================================================
+# ============================================================
+# PAGE 5: SERVICE PERFORMANCE
+# ============================================================
 
 elif page == "Service Performance":
 
@@ -1037,45 +1199,63 @@ elif page == "Service Performance":
         "across infrastructure categories."
     )
 
-    total_closed = int(closed.sum())
-    rate = (total_closed / total * 100) if total else 0
-
     c1, c2, c3 = st.columns(3)
 
     with c1:
-        kpi_card("Closed requests", fmt_num(total_closed), "Based on status")
+        kpi_card(
+            "Closed requests",
+            fmt_num(total_closed),
+            "Based on request status"
+        )
 
     with c2:
-        kpi_card("Requests not closed", fmt_num(total - total_closed), "Filtered records")
+        kpi_card(
+            "Requests not closed",
+            fmt_num(open_count),
+            "Filtered records"
+        )
 
     with c3:
-        kpi_card("Closure rate", fmt_pct(rate), "Closed / total requests")
+        kpi_card(
+            "Closure rate",
+            fmt_pct(closure_rate),
+            "Closed / total requests"
+        )
 
     section("Closure performance by asset")
 
     if "asset_group" in filtered.columns:
-        perf = filtered.assign(_closed=closed).groupby(
-            "asset_group"
-        ).agg(
-            total_requests=("_closed", "size"),
-            closed_requests=("_closed", "sum")
-        ).reset_index()
 
-        perf["closure_rate"] = (
-            perf["closed_requests"] / perf["total_requests"] * 100
+        perf_data = filtered.copy()
+        perf_data["_closed"] = closed
+
+        perf = (
+            perf_data.groupby("asset_group")
+            .agg(
+                total_requests=("_closed", "size"),
+                closed_requests=("_closed", "sum")
+            )
+            .reset_index()
         )
 
+        perf["closure_rate"] = (
+            perf["closed_requests"]
+            / perf["total_requests"] * 100
+        )
+
+        perf_sorted = perf.sort_values("closure_rate")
+
         fig = px.bar(
-            perf.sort_values("closure_rate"),
+            perf_sorted,
             x="asset_group",
             y="closure_rate",
             color="asset_group",
             color_discrete_map=ASSET_COLORS,
-            text=perf.sort_values("closure_rate")["closure_rate"].round(1)
+            text="closure_rate"
         )
 
         fig.update_traces(
-            texttemplate="%{text}%",
+            texttemplate="%{text:.1f}%",
             textposition="outside"
         )
 
@@ -1092,7 +1272,10 @@ elif page == "Service Performance":
         )
 
         st.dataframe(
-            perf.sort_values("closure_rate", ascending=False),
+            perf.sort_values(
+                "closure_rate",
+                ascending=False
+            ),
             use_container_width=True,
             hide_index=True
         )
@@ -1100,6 +1283,7 @@ elif page == "Service Performance":
     section("Resolution time analysis")
 
     if {"asset_group", "resolution_hours"}.issubset(filtered.columns):
+
         resolution = filtered.dropna(
             subset=["resolution_hours"]
         ).copy()
@@ -1109,6 +1293,7 @@ elif page == "Service Performance":
         ]
 
         if not resolution.empty:
+
             fig = px.box(
                 resolution,
                 x="asset_group",
@@ -1145,15 +1330,19 @@ elif page == "Service Performance":
                 use_container_width=True,
                 hide_index=True
             )
+
         else:
-            empty_message("No valid resolution-time records in this selection.")
+            st.info(
+                "No valid resolution-time records in this selection."
+            )
+
     else:
-        empty_message("Resolution-time fields are unavailable.")
+        st.info("Resolution-time fields are unavailable.")
 
 
-# =========================================================
-# PAGE 6 — REQUEST EXPLORER
-# =========================================================
+# ============================================================
+# PAGE 6: REQUEST EXPLORER
+# ============================================================
 
 elif page == "Request Explorer":
 
@@ -1165,26 +1354,39 @@ elif page == "Request Explorer":
 
     search = st.text_input(
         "Search records",
-        placeholder="Search borough, asset, complaint, status or request ID..."
+        placeholder=(
+            "Search borough, asset, complaint, status or request ID..."
+        )
     )
 
     explorer = filtered.copy()
 
     if search.strip():
+
         searchable = [
-            c for c in [
-                "unique_key", "borough", "asset_group",
-                "complaint_type", "descriptor", "status",
+            col for col in [
+                "unique_key",
+                "borough",
+                "asset_group",
+                "complaint_type",
+                "descriptor",
+                "status",
                 "incident_zip"
             ]
-            if c in explorer.columns
+            if col in explorer.columns
         ]
 
-        mask = pd.Series(False, index=explorer.index)
+        mask = pd.Series(
+            False,
+            index=explorer.index
+        )
 
         for col in searchable:
+
             mask |= explorer[col].astype(str).str.contains(
-                search, case=False, na=False
+                search,
+                case=False,
+                na=False
             )
 
         explorer = explorer[mask]
@@ -1192,12 +1394,18 @@ elif page == "Request Explorer":
     st.caption(f"{len(explorer):,} records found")
 
     visible_cols = [
-        c for c in [
-            "unique_key", "created_date", "borough",
-            "asset_group", "complaint_type", "descriptor",
-            "status", "incident_zip", "resolution_hours"
+        col for col in [
+            "unique_key",
+            "created_date",
+            "borough",
+            "asset_group",
+            "complaint_type",
+            "descriptor",
+            "status",
+            "incident_zip",
+            "resolution_hours"
         ]
-        if c in explorer.columns
+        if col in explorer.columns
     ]
 
     st.dataframe(
@@ -1215,9 +1423,9 @@ elif page == "Request Explorer":
     )
 
 
-# =========================================================
-# PAGE 7 — DATA QUALITY
-# =========================================================
+# ============================================================
+# PAGE 7: DATA QUALITY
+# ============================================================
 
 elif page == "Data Quality":
 
@@ -1229,29 +1437,47 @@ elif page == "Data Quality":
     )
 
     missing = filtered.isna().sum().reset_index()
-    missing.columns = ["column", "missing_values"]
+
+    missing.columns = [
+        "column",
+        "missing_values"
+    ]
+
     missing["missing_percentage"] = (
         missing["missing_values"] / len(filtered) * 100
         if len(filtered) else 0
     )
 
-    coordinate_missing = (
-        filtered[["latitude", "longitude"]].isna().any(axis=1).sum()
-        if {"latitude", "longitude"}.issubset(filtered.columns)
-        else 0
-    )
+    if {"latitude", "longitude"}.issubset(filtered.columns):
 
-    closed_status = closed_mask(filtered)
+        coordinate_missing = int(
+            filtered[["latitude", "longitude"]]
+            .isna()
+            .any(axis=1)
+            .sum()
+        )
+
+    else:
+        coordinate_missing = 0
 
     mismatch_count = 0
 
-    if "status" in filtered.columns and "closed_date" in filtered.columns:
+    if (
+        "status" in filtered.columns
+        and "closed_date" in filtered.columns
+    ):
+
         status_closed = (
-            filtered["status"].astype(str).str.lower().str.strip()
+            filtered["status"].astype(str)
+            .str.lower().str.strip()
             .eq("closed")
         )
+
         date_closed = filtered["closed_date"].notna()
-        mismatch_count = int((status_closed != date_closed).sum())
+
+        mismatch_count = int(
+            (status_closed != date_closed).sum()
+        )
 
     a, b, c = st.columns(3)
 
@@ -1279,8 +1505,10 @@ elif page == "Data Quality":
     section("Missing value assessment")
 
     if not missing.empty:
+
         missing = missing.sort_values(
-            "missing_percentage", ascending=False
+            "missing_percentage",
+            ascending=False
         )
 
         fig = px.bar(
@@ -1290,7 +1518,10 @@ elif page == "Data Quality":
             orientation="h",
             text="missing_values",
             color="missing_percentage",
-            color_continuous_scale=["#126A92", "#21D4FD"]
+            color_continuous_scale=[
+                "#126A92",
+                "#21D4FD"
+            ]
         )
 
         fig.update_layout(
@@ -1312,12 +1543,18 @@ elif page == "Data Quality":
     section("Request status distribution")
 
     if "status" in filtered.columns:
+
         status_counts = (
-            filtered["status"].fillna("Unknown")
+            filtered["status"]
+            .fillna("Unknown")
             .value_counts()
             .reset_index()
         )
-        status_counts.columns = ["status", "requests"]
+
+        status_counts.columns = [
+            "status",
+            "requests"
+        ]
 
         fig = px.pie(
             status_counts,
@@ -1325,8 +1562,12 @@ elif page == "Data Quality":
             values="requests",
             hole=0.65,
             color_discrete_sequence=[
-                "#21D4FD", "#4776E6", "#20C997",
-                "#A78BFA", "#F59E0B", "#F472B6"
+                "#21D4FD",
+                "#4776E6",
+                "#20C997",
+                "#A78BFA",
+                "#F59E0B",
+                "#F472B6"
             ]
         )
 
@@ -1348,14 +1589,15 @@ elif page == "Data Quality":
     """, unsafe_allow_html=True)
 
 
-# =========================================================
+# ============================================================
 # FOOTER
-# =========================================================
+# ============================================================
 
 st.markdown("""
 <div class="footer">
-    URBANPULSE &nbsp;·&nbsp; URBAN INFRASTRUCTURE INTELLIGENCE
-    <br>
+    URBANPULSE · URBAN INFRASTRUCTURE INTELLIGENCE
+    <br><br>
     HISTORICAL NYC 311 DATA · JANUARY 2024
 </div>
 """, unsafe_allow_html=True)
+
