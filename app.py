@@ -37,166 +37,401 @@ ACCENT = "#7C8CFF"
 
 st.markdown("""
 <style>
+
+/* =====================================================
+   URBANPULSE — PREMIUM DARK UI
+   GLOBAL DESIGN SYSTEM
+===================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
+:root {
+    --bg: #080E1C;
+    --panel: #111B2E;
+    --panel-light: #17243A;
+    --border: #405474;
+    --white: #FFFFFF;
+    --text: #F1F5F9;
+    --muted: #CBD5E1;
+    --accent: #818CF8;
+}
+
+/* =====================================================
+   GLOBAL APPLICATION
+===================================================== */
+
 html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif !important;
 }
 
 .stApp {
     background:
-      radial-gradient(ellipse at 15% 0%, #17244a 0%, transparent 38%),
-      #080E1C;
-    color: #F1F5F9;
-}
-
-[data-testid="stSidebar"] {
-    background: #0D1628;
-    border-right: 1px solid #25344C;
-}
-
-[data-testid="stSidebar"] * {
-    color: #E2E8F0;
+        radial-gradient(
+            ellipse at 15% 0%,
+            #17244A 0%,
+            transparent 38%
+        ),
+        var(--bg) !important;
+    color: var(--text) !important;
 }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    max-width: 1500px;
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1500px !important;
 }
 
-h1, h2, h3 {
-    letter-spacing: -0.6px;
+/* =====================================================
+   GLOBAL TEXT VISIBILITY
+===================================================== */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp p,
+.stApp li,
+.stApp label,
+.stApp strong {
+    color: var(--text) !important;
 }
+
+.stApp small,
+[data-testid="stCaptionContainer"] {
+    color: var(--muted) !important;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+[data-testid="stSidebar"] {
+    background: #101B30 !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--text) !important;
+}
+
+[data-testid="stSidebar"] p {
+    color: var(--muted) !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: var(--border) !important;
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
 
 .hero {
-    background: linear-gradient(115deg, #172B54, #17213B 60%, #241D4A);
-    border: 1px solid #34466A;
+    background: linear-gradient(
+        115deg,
+        #172B54,
+        #17213B 60%,
+        #241D4A
+    );
+    border: 1px solid #52658A;
     border-radius: 22px;
-    padding: 32px;
-    margin-bottom: 24px;
+    padding: 34px;
+    margin-bottom: 26px;
     position: relative;
+    overflow: hidden;
 }
 
 .hero-tag {
-    color: #A5B4FC;
+    color: #C7D2FE !important;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .hero-title {
+    color: #FFFFFF !important;
     font-size: 38px;
     font-weight: 800;
-    color: white;
-    margin-top: 10px;
-    line-height: 1.2;
+    margin-top: 12px;
+    line-height: 1.25;
 }
 
 .hero-sub {
-    color: #C0CCE0;
+    color: #E2E8F0 !important;
     font-size: 14px;
-    margin-top: 12px;
+    margin-top: 14px;
     max-width: 700px;
 }
 
+/* =====================================================
+   KPI CARDS
+===================================================== */
+
 .kpi {
-    background: linear-gradient(145deg, #17243A, #101A2C);
-    border: 1px solid #2B3C58;
+    background: linear-gradient(
+        145deg,
+        #17243A,
+        #101A2C
+    );
+    border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 20px;
-    min-height: 132px;
+    padding: 22px;
+    min-height: 135px;
+    transition: all 0.25s ease;
+}
+
+.kpi:hover {
+    border-color: #818CF8;
+    transform: translateY(-3px);
 }
 
 .kpi-label {
-    color: #A8B5CA;
+    color: #CBD5E1 !important;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 .kpi-value {
-    color: #F8FAFC;
+    color: #FFFFFF !important;
     font-size: 30px;
     font-weight: 800;
     margin-top: 12px;
 }
 
 .kpi-caption {
-    color: #8294B2;
+    color: #CBD5E1 !important;
     font-size: 11px;
-    margin-top: 5px;
+    margin-top: 6px;
 }
 
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
 .section-heading {
-    font-size: 21px;
-    font-weight: 700;
-    color: #F8FAFC;
-    margin: 22px 0 5px 0;
+    color: #FFFFFF !important;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 25px 0 7px 0;
 }
 
 .section-caption {
-    color: #91A0B8;
-    font-size: 12px;
-    margin-bottom: 16px;
+    color: #CBD5E1 !important;
+    font-size: 13px;
+    margin-bottom: 17px;
 }
+
+/* =====================================================
+   INSIGHT CARDS
+===================================================== */
 
 .insight {
     background: #131F33;
-    border: 1px solid #2B3C58;
+    border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 17px;
-    margin-bottom: 10px;
+    padding: 19px;
+    margin-bottom: 12px;
 }
 
 .insight-title {
-    color: #A5B4FC;
+    color: #C7D2FE !important;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .insight-body {
-    color: #E2E8F0;
+    color: #F1F5F9 !important;
     font-size: 14px;
-    margin-top: 8px;
+    margin-top: 9px;
 }
 
-div[data-testid="stMetric"] {
-    background: #111B2E;
-    border: 1px solid #25344C;
-    border-radius: 14px;
-    padding: 15px;
+/* =====================================================
+   STREAMLIT METRICS
+===================================================== */
+
+[data-testid="stMetric"] {
+    background: var(--panel) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 17px !important;
 }
 
-div[data-testid="stMetricLabel"] {
-    color: #A8B5CA;
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #FFFFFF !important;
 }
 
-div[data-testid="stMetricValue"] {
-    color: #F8FAFC;
+/* =====================================================
+   PLOTLY CHART TEXT
+===================================================== */
+
+.js-plotly-plot .plotly text {
+    fill: #F1F5F9 !important;
 }
+
+.js-plotly-plot .gtitle {
+    fill: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.js-plotly-plot .xtitle,
+.js-plotly-plot .ytitle {
+    fill: #FFFFFF !important;
+}
+
+.js-plotly-plot .legend text {
+    fill: #F1F5F9 !important;
+}
+
+.js-plotly-plot .xtick text,
+.js-plotly-plot .ytick text {
+    fill: #E2E8F0 !important;
+}
+
+/* =====================================================
+   DATA TABLES
+===================================================== */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+[data-testid="stTable"] {
+    border: 1px solid var(--border) !important;
+}
+
+/* =====================================================
+   INPUTS AND FILTERS
+===================================================== */
+
+[data-testid="stWidgetLabel"] p {
+    color: #FFFFFF !important;
+}
+
+[data-baseweb="select"] {
+    background: #17243A !important;
+}
+
+[data-baseweb="select"] * {
+    color: #FFFFFF !important;
+}
+
+[data-baseweb="popover"] {
+    background: #17243A !important;
+}
+
+[data-baseweb="menu"] {
+    background: #17243A !important;
+}
+
+[data-baseweb="menu"] * {
+    color: #FFFFFF !important;
+}
+
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input {
+    background: #17243A !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.stButton button,
+.stDownloadButton button {
+    background: linear-gradient(
+        135deg,
+        #6366F1,
+        #4F46E5
+    ) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #818CF8 !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background: #818CF8 !important;
+    border-color: #A5B4FC !important;
+}
+
+/* =====================================================
+   TABS
+===================================================== */
 
 .stTabs [data-baseweb="tab-list"] {
     gap: 12px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background: #111B2E;
-    border-radius: 9px;
-    padding: 10px 16px;
+    background: #17243A !important;
+    border-radius: 9px !important;
 }
 
-.stDownloadButton button {
-    background: #6366F1;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-weight: 700;
+.stTabs [data-baseweb="tab"] p {
+    color: #E2E8F0 !important;
 }
+
+.stTabs [aria-selected="true"] {
+    background: #3730A3 !important;
+}
+
+/* =====================================================
+   ALERTS AND STATUS MESSAGES
+===================================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] p {
+    color: #FFFFFF !important;
+}
+
+/* =====================================================
+   DIVIDERS AND SCROLLBAR
+===================================================== */
 
 hr {
-    border-color: #25344C;
+    border-color: var(--border) !important;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080E1C;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #405474;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #818CF8;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    color: #CBD5E1 !important;
 }
 
 </style>
