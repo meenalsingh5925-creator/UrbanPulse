@@ -63,24 +63,57 @@ html, body, [class*="css"] {
     color: var(--text);
 }
 
-.stApp {
-    background:
-        radial-gradient(ellipse at 15% 10%, rgba(0,180,255,.14), transparent 32%),
-        radial-gradient(ellipse at 90% 30%, rgba(67,97,238,.12), transparent 35%),
-        repeating-linear-gradient(
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background-color: #071321 !important;
+
+    background-image:
+        radial-gradient(
+            ellipse at 12% 8%,
+            rgba(0, 190, 255, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 88% 22%,
+            rgba(62, 90, 255, 0.20),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(0, 210, 190, 0.10),
+            transparent 42%
+        ),
+        linear-gradient(
+            rgba(35, 130, 180, 0.075) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
             90deg,
-            transparent 0px,
-            transparent 59px,
-            rgba(44,151,201,.035) 60px
+            rgba(35, 130, 180, 0.075) 1px,
+            transparent 1px
         ),
-        repeating-linear-gradient(
-            0deg,
-            transparent 0px,
-            transparent 59px,
-            rgba(44,151,201,.035) 60px
-        ),
-        linear-gradient(135deg, #091525, #080F1B 60%, #0C1A2B);
-    color: var(--white);
+        linear-gradient(
+            135deg,
+            #091A2C,
+            #071321 55%,
+            #10233A
+        ) !important;
+
+    background-size:
+        auto,
+        auto,
+        auto,
+        45px 45px,
+        45px 45px,
+        auto !important;
+
+    background-attachment: fixed !important;
+    color: #FFFFFF !important;
+}
+
+.main,
+.main .block-container {
+    background: transparent !important;
 }
 
 header[data-testid="stHeader"] {
@@ -456,43 +489,65 @@ def section(title, subtitle=None):
             unsafe_allow_html=True
         )
 
-
 def chart_style(fig, height=350):
     fig.update_layout(
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(10,24,40,0.65)",
         font=dict(
             family="DM Sans",
-            color="#D4E2EE",
-            size=11
+            color="#FFFFFF",
+            size=13
         ),
-        margin=dict(l=10, r=10, t=30, b=10),
+        title_font=dict(
+            family="Space Grotesk",
+            color="#FFFFFF",
+            size=17
+        ),
+        margin=dict(l=15, r=25, t=45, b=25),
         legend=dict(
-            bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#D4E2EE", size=10)
+            bgcolor="rgba(10,20,35,0.85)",
+            font=dict(
+                color="#FFFFFF",
+                size=12
+            ),
+            title_font=dict(color="#43DFFF")
         ),
         hoverlabel=dict(
             bgcolor="#19334B",
             font_color="#FFFFFF",
-            bordercolor="#43DFFF"
+            bordercolor="#43DFFF",
+            font_size=13
         )
     )
 
     fig.update_xaxes(
-        gridcolor="#294158",
-        zerolinecolor="#294158",
-        tickfont=dict(color="#D4E2EE")
+        title_font=dict(color="#FFFFFF", size=13),
+        tickfont=dict(color="#FFFFFF", size=12),
+        gridcolor="rgba(150,190,220,0.18)",
+        linecolor="#52718D",
+        zerolinecolor="#52718D",
+        automargin=True
     )
 
     fig.update_yaxes(
-        gridcolor="#294158",
-        zerolinecolor="#294158",
-        tickfont=dict(color="#D4E2EE")
+        title_font=dict(color="#FFFFFF", size=13),
+        tickfont=dict(color="#FFFFFF", size=12),
+        gridcolor="rgba(150,190,220,0.18)",
+        linecolor="#52718D",
+        zerolinecolor="#52718D",
+        automargin=True
+    )
+
+    fig.update_traces(
+        selector=dict(type="bar"),
+        textfont=dict(
+            color="#FFFFFF",
+            size=12
+        )
     )
 
     return fig
-
 
 # ============================================================
 # SIDEBAR NAVIGATION
