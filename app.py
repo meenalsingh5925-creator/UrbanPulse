@@ -4,12 +4,12 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 
-# =====================================================
-# CONFIGURATION
-# =====================================================
+# =========================================================
+# 1. CONFIGURATION
+# =========================================================
 
 st.set_page_config(
-    page_title="UrbanPulse | Intelligence Platform",
+    page_title="UrbanPulse | Smart City Intelligence",
     page_icon="🏙️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -20,426 +20,487 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(
     BASE, "data", "processed", "infrastructure_requests.csv"
 )
+
 PRIORITY_PATH = os.path.join(
     BASE, "outputs", "maintenance_priority_scores.csv"
 )
 
-BG = "#080E1C"
-PANEL = "#111B2E"
-BORDER = "#25344C"
-TEXT = "#F1F5F9"
-MUTED = "#94A3B8"
-ACCENT = "#7C8CFF"
+BG = "#080D1B"
+PANEL = "#111B30"
+BORDER = "#293957"
+TEXT = "#F4F7FF"
+MUTED = "#9EACCA"
+PURPLE = "#8B5CF6"
+CYAN = "#22D3EE"
 
-# =====================================================
-# CUSTOM CSS
-# =====================================================
+# =========================================================
+# 2. PREMIUM DESIGN SYSTEM
+# =========================================================
 
 st.markdown("""
 <style>
 
-/* =====================================================
-   URBANPULSE — PREMIUM DARK UI
-   GLOBAL DESIGN SYSTEM
-===================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg: #080E1C;
-    --panel: #111B2E;
-    --panel-light: #17243A;
-    --border: #405474;
-    --white: #FFFFFF;
-    --text: #F1F5F9;
-    --muted: #CBD5E1;
-    --accent: #818CF8;
+    --bg: #080D1B;
+    --panel: #111B30;
+    --panel2: #17243B;
+    --border: #293957;
+    --text: #F4F7FF;
+    --muted: #9EACCA;
+    --purple: #8B5CF6;
+    --cyan: #22D3EE;
 }
 
-/* =====================================================
-   GLOBAL APPLICATION
-===================================================== */
+.stApp {
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(99,102,241,.16), transparent 35%),
+        radial-gradient(ellipse at 95% 10%, rgba(34,211,238,.08), transparent 30%),
+        #080D1B !important;
+    color: var(--text) !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
 
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif !important;
 }
 
-.stApp {
-    background:
-        radial-gradient(
-            ellipse at 15% 0%,
-            #17244A 0%,
-            transparent 38%
-        ),
-        var(--bg) !important;
-    color: var(--text) !important;
-}
-
 .block-container {
-    padding-top: 2rem !important;
+    max-width: 1600px !important;
+    padding-top: 1.7rem !important;
     padding-bottom: 3rem !important;
-    max-width: 1500px !important;
 }
 
-/* =====================================================
-   GLOBAL TEXT VISIBILITY
-===================================================== */
+/* GLOBAL TEXT */
 
-.stApp h1,
-.stApp h2,
-.stApp h3,
-.stApp h4,
-.stApp h5,
-.stApp p,
-.stApp li,
-.stApp label,
-.stApp strong {
-    color: var(--text) !important;
+.stApp h1, .stApp h2, .stApp h3,
+.stApp h4, .stApp p, .stApp label,
+.stApp li, .stApp strong {
+    color: var(--text);
 }
 
-.stApp small,
 [data-testid="stCaptionContainer"] {
     color: var(--muted) !important;
 }
 
-/* =====================================================
-   SIDEBAR
-===================================================== */
+/* SIDEBAR */
 
 [data-testid="stSidebar"] {
-    background: #101B30 !important;
-    border-right: 1px solid var(--border) !important;
+    background: linear-gradient(180deg,#101A30,#0C1426) !important;
+    border-right: 1px solid #263653 !important;
 }
 
 [data-testid="stSidebar"] * {
-    color: var(--text) !important;
+    color: #E8EEFF !important;
 }
 
-[data-testid="stSidebar"] p {
-    color: var(--muted) !important;
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #AAB8D2 !important;
 }
 
 [data-testid="stSidebar"] hr {
-    border-color: var(--border) !important;
+    border-color: #293957 !important;
 }
 
-/* =====================================================
-   HERO SECTION
-===================================================== */
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    padding: 9px 10px;
+    border-radius: 9px;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(139,92,246,.14);
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 2px 18px 2px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: linear-gradient(135deg,#7C3AED,#2563EB);
+    box-shadow: 0 0 25px rgba(124,58,237,.35);
+}
+
+.brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -.8px;
+}
+
+.brand-sub {
+    color: #8EA0C1;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+/* HERO */
 
 .hero {
-    background: linear-gradient(
-        115deg,
-        #172B54,
-        #17213B 60%,
-        #241D4A
-    );
-    border: 1px solid #52658A;
-    border-radius: 22px;
-    padding: 34px;
-    margin-bottom: 26px;
     position: relative;
     overflow: hidden;
+    padding: 35px 38px;
+    border-radius: 23px;
+    border: 1px solid #34466C;
+    background:
+        radial-gradient(circle at 85% 25%,rgba(34,211,238,.17),transparent 27%),
+        radial-gradient(circle at 70% 100%,rgba(139,92,246,.28),transparent 40%),
+        linear-gradient(115deg,#17264B,#121B35 58%,#201B47);
+    margin-bottom: 25px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.20);
+}
+
+.hero:after {
+    content: "◈";
+    position: absolute;
+    right: 55px;
+    top: 5px;
+    font-size: 150px;
+    font-weight: 700;
+    color: rgba(255,255,255,.045);
 }
 
 .hero-tag {
-    color: #C7D2FE !important;
-    font-size: 11px;
+    display: inline-block;
+    color: #A5F3FC !important;
+    background: rgba(34,211,238,.10);
+    border: 1px solid rgba(34,211,238,.25);
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.8px;
 }
 
 .hero-title {
-    color: #FFFFFF !important;
-    font-size: 38px;
-    font-weight: 800;
-    margin-top: 12px;
-    line-height: 1.25;
+    font-family: 'Space Grotesk', sans-serif;
+    color: white !important;
+    font-size: clamp(30px,4vw,47px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1.7px;
+    margin-top: 18px;
+}
+
+.hero-title span {
+    background: linear-gradient(90deg,#A78BFA,#67E8F9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .hero-sub {
-    color: #E2E8F0 !important;
+    color: #B9C7E2 !important;
     font-size: 14px;
+    line-height: 1.8;
+    max-width: 720px;
     margin-top: 14px;
-    max-width: 700px;
 }
 
-/* =====================================================
-   KPI CARDS
-===================================================== */
+.hero-footer {
+    margin-top: 20px;
+    color: #9EACCA;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+/* PAGE HEADER */
+
+.page-kicker {
+    color: #A78BFA;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.page-title {
+    color: #FFFFFF;
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -.8px;
+    margin-bottom: 5px;
+}
+
+.page-description {
+    color: #9EACCA;
+    font-size: 13px;
+    margin-bottom: 23px;
+}
+
+/* KPI CARDS */
 
 .kpi {
-    background: linear-gradient(
-        145deg,
-        #17243A,
-        #101A2C
-    );
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    min-height: 135px;
-    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg,#172540,#101A2D);
+    border: 1px solid #2C3E60;
+    border-radius: 17px;
+    padding: 19px 20px;
+    min-height: 143px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.13);
+    transition: all .25s ease;
 }
 
 .kpi:hover {
-    border-color: #818CF8;
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    border-color: #8B5CF6;
+    box-shadow: 0 10px 30px rgba(139,92,246,.13);
+}
+
+.kpi:after {
+    content: "";
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    right: -35px;
+    top: -40px;
+    background: rgba(139,92,246,.12);
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+.kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kpi-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(139,92,246,.17);
+    font-size: 16px;
 }
 
 .kpi-label {
-    color: #CBD5E1 !important;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    color: #A9B8D3 !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 15px;
 }
 
 .kpi-value {
     color: #FFFFFF !important;
+    font-family: 'Space Grotesk',sans-serif;
     font-size: 30px;
-    font-weight: 800;
-    margin-top: 12px;
+    font-weight: 700;
+    margin-top: 4px;
 }
 
 .kpi-caption {
-    color: #CBD5E1 !important;
-    font-size: 11px;
-    margin-top: 6px;
+    color: #8193B2 !important;
+    font-size: 10px;
+    margin-top: 3px;
 }
 
-/* =====================================================
-   SECTION HEADINGS
-===================================================== */
+/* SECTION HEADINGS */
+
+.section-wrap {
+    margin-top: 28px;
+    margin-bottom: 15px;
+}
 
 .section-heading {
-    color: #FFFFFF !important;
-    font-size: 22px;
-    font-weight: 800;
-    margin: 25px 0 7px 0;
+    color: #F8FAFF !important;
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.4px;
 }
 
 .section-caption {
-    color: #CBD5E1 !important;
-    font-size: 13px;
-    margin-bottom: 17px;
+    color: #8FA0BE !important;
+    font-size: 12px;
+    margin-top: 5px;
 }
 
-/* =====================================================
-   INSIGHT CARDS
-===================================================== */
+/* INSIGHT PANELS */
 
 .insight {
-    background: #131F33;
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: linear-gradient(145deg,#15233C,#101A2D);
+    border: 1px solid #2B3E60;
+    border-radius: 15px;
     padding: 19px;
-    margin-bottom: 12px;
+    min-height: 110px;
 }
 
 .insight-title {
-    color: #C7D2FE !important;
-    font-size: 11px;
+    color: #A78BFA !important;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
 }
 
 .insight-body {
-    color: #F1F5F9 !important;
-    font-size: 14px;
-    margin-top: 9px;
+    color: #E5ECFA !important;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
 }
 
-/* =====================================================
-   STREAMLIT METRICS
-===================================================== */
+/* CHART CONTAINERS */
+
+[data-testid="stPlotlyChart"] {
+    background: linear-gradient(145deg,rgba(20,32,55,.72),rgba(12,21,38,.72));
+    border: 1px solid #263957;
+    border-radius: 17px;
+    padding: 9px 9px 2px 9px;
+    margin-bottom: 12px;
+}
+
+/* METRICS */
 
 [data-testid="stMetric"] {
-    background: var(--panel) !important;
-    border: 1px solid var(--border) !important;
+    background: #14213A !important;
+    border: 1px solid #304363 !important;
+    padding: 16px !important;
     border-radius: 14px !important;
-    padding: 17px !important;
 }
 
 [data-testid="stMetricLabel"],
-[data-testid="stMetricLabel"] *,
-[data-testid="stMetricValue"],
-[data-testid="stMetricValue"] * {
-    color: #FFFFFF !important;
+[data-testid="stMetricValue"] {
+    color: white !important;
 }
 
-/* =====================================================
-   PLOTLY CHART TEXT
-===================================================== */
-
-.js-plotly-plot .plotly text {
-    fill: #F1F5F9 !important;
-}
-
-.js-plotly-plot .gtitle {
-    fill: #FFFFFF !important;
-    font-weight: 700 !important;
-}
-
-.js-plotly-plot .xtitle,
-.js-plotly-plot .ytitle {
-    fill: #FFFFFF !important;
-}
-
-.js-plotly-plot .legend text {
-    fill: #F1F5F9 !important;
-}
-
-.js-plotly-plot .xtick text,
-.js-plotly-plot .ytick text {
-    fill: #E2E8F0 !important;
-}
-
-/* =====================================================
-   DATA TABLES
-===================================================== */
+/* TABLES */
 
 [data-testid="stDataFrame"] {
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
+    border: 1px solid #304363 !important;
+    border-radius: 13px !important;
     overflow: hidden;
 }
 
-[data-testid="stTable"] {
-    border: 1px solid var(--border) !important;
-}
+/* FILTERS */
 
-/* =====================================================
-   INPUTS AND FILTERS
-===================================================== */
-
-[data-testid="stWidgetLabel"] p {
-    color: #FFFFFF !important;
-}
-
-[data-baseweb="select"] {
-    background: #17243A !important;
+[data-baseweb="select"] > div {
+    background: #17243B !important;
+    border-color: #35496A !important;
+    color: white !important;
 }
 
 [data-baseweb="select"] * {
-    color: #FFFFFF !important;
+    color: white !important;
 }
 
-[data-baseweb="popover"] {
-    background: #17243A !important;
-}
-
-[data-baseweb="menu"] {
-    background: #17243A !important;
-}
-
-[data-baseweb="menu"] * {
-    color: #FFFFFF !important;
+[data-testid="stWidgetLabel"] p {
+    color: #C9D5EB !important;
+    font-weight: 600;
+    font-size: 12px;
 }
 
 .stTextInput input,
 .stNumberInput input,
 .stDateInput input {
-    background: #17243A !important;
-    color: #FFFFFF !important;
-    border: 1px solid var(--border) !important;
+    background: #17243B !important;
+    color: white !important;
+    border: 1px solid #35496A !important;
 }
 
-/* =====================================================
-   BUTTONS
-===================================================== */
+/* BUTTONS */
 
 .stButton button,
 .stDownloadButton button {
-    background: linear-gradient(
-        135deg,
-        #6366F1,
-        #4F46E5
-    ) !important;
-    color: #FFFFFF !important;
-    border: 1px solid #818CF8 !important;
+    background: linear-gradient(110deg,#7C3AED,#4F46E5) !important;
+    color: white !important;
+    border: 1px solid #9575F5 !important;
     border-radius: 10px !important;
     font-weight: 700 !important;
-    transition: all 0.2s ease;
+    padding: 9px 16px !important;
+    transition: all .2s ease;
 }
 
 .stButton button:hover,
 .stDownloadButton button:hover {
-    background: #818CF8 !important;
-    border-color: #A5B4FC !important;
+    box-shadow: 0 0 22px rgba(139,92,246,.3);
+    transform: translateY(-2px);
 }
 
-/* =====================================================
-   TABS
-===================================================== */
+/* TABS */
 
 .stTabs [data-baseweb="tab-list"] {
-    gap: 12px;
+    gap: 9px;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background: #17243A !important;
+    background: #17243B !important;
     border-radius: 9px !important;
 }
 
-.stTabs [data-baseweb="tab"] p {
-    color: #E2E8F0 !important;
-}
-
 .stTabs [aria-selected="true"] {
-    background: #3730A3 !important;
+    background: #49318C !important;
 }
 
-/* =====================================================
-   ALERTS AND STATUS MESSAGES
-===================================================== */
+/* ALERTS */
 
 [data-testid="stAlert"] {
     border-radius: 12px !important;
 }
 
-[data-testid="stAlert"] p {
-    color: #FFFFFF !important;
-}
-
-/* =====================================================
-   DIVIDERS AND SCROLLBAR
-===================================================== */
+/* DIVIDER */
 
 hr {
-    border-color: var(--border) !important;
+    border-color: #293957 !important;
 }
 
+/* SCROLLBAR */
+
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #080E1C;
+    background: #080D1B;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #405474;
-    border-radius: 10px;
+    background: #405477;
+    border-radius: 20px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #818CF8;
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 35px;
+    border-top: 1px solid #253650;
+    color: #8193B2;
+    font-size: 11px;
+    line-height: 2;
 }
 
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer {
-    color: #CBD5E1 !important;
+.footer strong {
+    color: #A78BFA !important;
+    letter-spacing: 2px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
-# =====================================================
-# DATA LOADING
-# =====================================================
+# =========================================================
+# 3. DATA LOADING
+# =========================================================
 
 @st.cache_data
 def load_data():
@@ -450,19 +511,13 @@ def load_data():
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    if "created_date" in df.columns:
-        df["created_date"] = pd.to_datetime(
-            df["created_date"], errors="coerce"
-        )
-
-    if "closed_date" in df.columns:
-        df["closed_date"] = pd.to_datetime(
-            df["closed_date"], errors="coerce"
-        )
+    for col in ["created_date", "closed_date"]:
+        if col in df.columns:
+            df[col] = pd.to_datetime(df[col], errors="coerce")
 
     for col in [
-        "total_requests", "open_requests",
-        "open_share", "median_resolution_hours", "priority_score"
+        "total_requests", "open_requests", "open_share",
+        "median_resolution_hours", "priority_score"
     ]:
         if col in priority.columns:
             priority[col] = pd.to_numeric(
@@ -477,110 +532,195 @@ try:
 except Exception as e:
     st.error("UrbanPulse could not load its data files.")
     st.code(str(e))
-    st.info(
-        "Check that the CSV files are located in "
-        "data/processed/ and outputs/ in the GitHub repository."
-    )
     st.stop()
 
-# =====================================================
-# HELPERS
-# =====================================================
+# =========================================================
+# 4. HELPER FUNCTIONS
+# =========================================================
 
 def closed_mask(data):
     if "is_closed" in data.columns:
         return data["is_closed"].astype(str).str.lower().isin(
             ["true", "1", "yes"]
         )
+
     if "closed_date" in data.columns:
         return data["closed_date"].notna()
+
     return pd.Series(False, index=data.index)
 
 
-def kpi(label, value, caption):
+def kpi(label, value, caption, icon="✦"):
     st.markdown(f"""
     <div class="kpi">
-      <div class="kpi-label">{label}</div>
-      <div class="kpi-value">{value}</div>
-      <div class="kpi-caption">{caption}</div>
+        <div class="kpi-top">
+            <div class="kpi-icon">{icon}</div>
+        </div>
+        <div class="kpi-label">{label}</div>
+        <div class="kpi-value">{value}</div>
+        <div class="kpi-caption">{caption}</div>
     </div>
     """, unsafe_allow_html=True)
 
 
-def chart_layout(fig, height=380):
+def heading(title, caption):
+    st.markdown(f"""
+    <div class="section-wrap">
+        <div class="section-heading">{title}</div>
+        <div class="section-caption">{caption}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+def page_header(kicker, title, description):
+    st.markdown(f"""
+    <div class="page-kicker">{kicker}</div>
+    <div class="page-title">{title}</div>
+    <div class="page-description">{description}</div>
+    """, unsafe_allow_html=True)
+
+
+def chart_layout(fig, height=390):
     fig.update_layout(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="DM Sans", color="#CBD5E1"),
-        margin=dict(l=15, r=15, t=55, b=15),
+        font=dict(
+            family="DM Sans",
+            color="#DCE6FA",
+            size=12
+        ),
+        title=dict(
+            font=dict(
+                family="Space Grotesk",
+                size=17,
+                color="#FFFFFF"
+            ),
+            x=0.03,
+            xanchor="left"
+        ),
+        margin=dict(l=20, r=25, t=65, b=25),
         height=height,
-        legend_title_text="",
+        legend=dict(
+            bgcolor="rgba(0,0,0,0)",
+            font=dict(color="#CBD5E1", size=10)
+        ),
         hoverlabel=dict(
-            bgcolor="#17243A",
-            font_color="white"
+            bgcolor="#17243B",
+            bordercolor="#6479A1",
+            font=dict(color="white", family="DM Sans")
         )
     )
+
     fig.update_xaxes(
-        gridcolor="#243249",
-        zerolinecolor="#243249"
+        gridcolor="#24344F",
+        zerolinecolor="#344766",
+        tickfont=dict(color="#B9C7E2"),
+        title_font=dict(color="#DCE6FA")
     )
+
     fig.update_yaxes(
-        gridcolor="#243249",
-        zerolinecolor="#243249"
+        gridcolor="#24344F",
+        zerolinecolor="#344766",
+        tickfont=dict(color="#B9C7E2"),
+        title_font=dict(color="#DCE6FA")
     )
+
     return fig
 
 
-def heading(title, caption):
-    st.markdown(
-        f'<div class="section-heading">{title}</div>'
-        f'<div class="section-caption">{caption}</div>',
-        unsafe_allow_html=True
+def insight_card(title, body):
+    st.markdown(f"""
+    <div class="insight">
+        <div class="insight-title">{title}</div>
+        <div class="insight-body">{body}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# =========================================================
+# 5. SIDEBAR NAVIGATION AND FILTERS
+# =========================================================
+
+with st.sidebar:
+
+    st.markdown("""
+    <div class="brand">
+        <div class="brand-icon">🏙️</div>
+        <div>
+            <div class="brand-name">UrbanPulse</div>
+            <div class="brand-sub">CITY INTELLIGENCE SYSTEM</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.divider()
+
+    st.markdown("##### PLATFORM NAVIGATION")
+
+    page = st.radio(
+        "Navigation",
+        [
+            "Command Overview",
+            "Infrastructure Analytics",
+            "Geographic Intelligence",
+            "Maintenance Command Centre",
+            "Service Performance",
+            "Data Quality Centre"
+        ],
+        format_func=lambda x: {
+            "Command Overview": "◈  Command Overview",
+            "Infrastructure Analytics": "▦  Infrastructure Analytics",
+            "Geographic Intelligence": "◎  Geographic Intelligence",
+            "Maintenance Command Centre": "⚡  Maintenance Command Centre",
+            "Service Performance": "◷  Service Performance",
+            "Data Quality Centre": "◉  Data Quality Centre"
+        }[x],
+        label_visibility="collapsed"
     )
 
+    st.divider()
 
-# =====================================================
-# SIDEBAR
-# =====================================================
+    st.markdown("##### DATA EXPLORER")
+    st.caption("Refine the intelligence displayed across the platform.")
 
-st.sidebar.markdown(
-    "<div style='font-size:25px;font-weight:800;'>🏙️ UrbanPulse</div>",
-    unsafe_allow_html=True
-)
-st.sidebar.caption("URBAN INFRASTRUCTURE INTELLIGENCE")
-st.sidebar.divider()
+    boroughs = sorted(df["borough"].dropna().unique())
+    assets = sorted(df["asset_group"].dropna().unique())
 
-page = st.sidebar.radio(
-    "PLATFORM NAVIGATION",
-    [
-        "Command Overview",
-        "Infrastructure Analytics",
-        "Geographic Intelligence",
-        "Maintenance Command Centre",
-        "Service Performance",
-        "Data Quality Centre"
-    ]
-)
+    selected_boroughs = st.multiselect(
+        "Select boroughs",
+        boroughs,
+        default=boroughs
+    )
 
-st.sidebar.divider()
-st.sidebar.markdown("### DATA CONTROLS")
-st.sidebar.caption("January 2024 pilot dataset")
+    selected_assets = st.multiselect(
+        "Infrastructure groups",
+        assets,
+        default=assets
+    )
 
-boroughs = sorted(df["borough"].dropna().unique())
-assets = sorted(df["asset_group"].dropna().unique())
+    st.divider()
 
-selected_boroughs = st.sidebar.multiselect(
-    "Borough",
-    boroughs,
-    default=boroughs
-)
+    st.markdown("##### DATASET INFORMATION")
 
-selected_assets = st.sidebar.multiselect(
-    "Infrastructure group",
-    assets,
-    default=assets
-)
+    st.markdown("""
+    <div style="
+        background:#15233B;
+        border:1px solid #304363;
+        border-radius:12px;
+        padding:13px;
+        font-size:11px;
+        line-height:2;
+        color:#AFC0DC;">
+        <b style="color:#A78BFA;">DATA SOURCE</b><br>
+        NYC 311 Open Data<br>
+        <b style="color:#A78BFA;">REPORTING PERIOD</b><br>
+        January 2024<br>
+        <b style="color:#A78BFA;">PLATFORM MODE</b><br>
+        Infrastructure review
+    </div>
+    """, unsafe_allow_html=True)
+
 
 filtered = df[
     df["borough"].isin(selected_boroughs)
@@ -593,33 +733,44 @@ filtered_priority = priority[
 ].copy()
 
 if filtered.empty:
-    st.warning("No records match the selected filters.")
+    st.warning("No records match the selected filters. Select at least one borough and infrastructure group.")
     st.stop()
 
-# =====================================================
-# GLOBAL HEADER
-# =====================================================
+# =========================================================
+# 6. GLOBAL HERO
+# =========================================================
 
 st.markdown("""
 <div class="hero">
-  <div class="hero-tag">URBAN INFRASTRUCTURE INTELLIGENCE PLATFORM</div>
-  <div class="hero-title">Understand the city.<br>Prioritise what matters.</div>
-  <div class="hero-sub">
-    Explore infrastructure service requests, identify areas for
-    operational review and understand recorded service performance
-    across New York City's five boroughs.
-  </div>
+    <div class="hero-tag">✦ URBAN INFRASTRUCTURE INTELLIGENCE</div>
+    <div class="hero-title">
+        Understand the city.<br>
+        <span>Prioritise what matters.</span>
+    </div>
+    <div class="hero-sub">
+        A data-driven command platform to explore infrastructure
+        service requests, uncover geographic patterns and identify
+        maintenance review priorities across New York City.
+    </div>
+    <div class="hero-footer">
+        ● LIVE FILTERED ANALYSIS &nbsp;&nbsp; / &nbsp;&nbsp;
+        NYC 311 PILOT DATA &nbsp;&nbsp; / &nbsp;&nbsp;
+        JANUARY 2024
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
-# =====================================================
-# 1. COMMAND OVERVIEW
-# =====================================================
+# =========================================================
+# 7. COMMAND OVERVIEW
+# =========================================================
 
 if page == "Command Overview":
 
-    st.markdown("## Executive Command Overview")
-    st.caption("A consolidated view of the selected infrastructure records.")
+    page_header(
+        "01 / EXECUTIVE INTELLIGENCE",
+        "Command Overview",
+        "A consolidated operational snapshot of the selected infrastructure records."
+    )
 
     total = len(filtered)
     closed = int(closed_mask(filtered).sum())
@@ -635,33 +786,35 @@ if page == "Command Overview":
     c1, c2, c3, c4 = st.columns(4)
 
     with c1:
-        kpi("TOTAL SERVICE REQUESTS", f"{total:,}", "Selected records")
+        kpi("TOTAL REQUESTS", f"{total:,}", "Selected service records", "▦")
 
     with c2:
-        kpi("CLOSED REQUESTS", f"{closed:,}", "Based on closure status")
+        kpi("CLOSED REQUESTS", f"{closed:,}", "Marked as closed", "✓")
 
     with c3:
-        kpi("CLOSURE RATE", f"{closure_rate:.1f}%", "Share marked closed")
+        kpi("CLOSURE RATE", f"{closure_rate:.1f}%", "Share marked closed", "◉")
 
     with c4:
-        kpi("REVIEW PRIORITY GROUPS", f"{medium_high}", "Medium + High combinations")
+        kpi("REVIEW GROUPS", f"{medium_high}", "Medium and High priority", "⚡")
 
     heading(
-        "Infrastructure footprint",
-        "Where requests are concentrated across asset groups and boroughs."
+        "Infrastructure landscape",
+        "Understand the distribution of reported service requests."
     )
 
     left, right = st.columns(2)
 
     asset_summary = (
         filtered.groupby("asset_group")
-        .size().reset_index(name="requests")
+        .size()
+        .reset_index(name="requests")
         .sort_values("requests", ascending=True)
     )
 
     borough_summary = (
         filtered.groupby("borough")
-        .size().reset_index(name="requests")
+        .size()
+        .reset_index(name="requests")
         .sort_values("requests", ascending=True)
     )
 
@@ -672,14 +825,16 @@ if page == "Command Overview":
             y="asset_group",
             orientation="h",
             color="requests",
-            color_continuous_scale=["#334155", "#818CF8", "#22D3EE"],
-            title="Requests by infrastructure group",
-            text="requests"
+            color_continuous_scale=["#312E81", "#8B5CF6", "#22D3EE"],
+            text="requests",
+            title="Infrastructure demand"
         )
-        fig.update_traces(textposition="outside")
-        fig = chart_layout(fig, 390)
+        fig.update_traces(
+            textposition="outside",
+            marker_line_width=0
+        )
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(chart_layout(fig, 410), use_container_width=True)
 
     with right:
         fig = px.bar(
@@ -688,18 +843,20 @@ if page == "Command Overview":
             y="borough",
             orientation="h",
             color="requests",
-            color_continuous_scale=["#164E63", "#06B6D4", "#67E8F9"],
-            title="Requests by borough",
-            text="requests"
+            color_continuous_scale=["#164E63", "#0891B2", "#67E8F9"],
+            text="requests",
+            title="Geographic demand"
         )
-        fig.update_traces(textposition="outside")
-        fig = chart_layout(fig, 390)
+        fig.update_traces(
+            textposition="outside",
+            marker_line_width=0
+        )
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(chart_layout(fig, 410), use_container_width=True)
 
     heading(
-        "Operational signals",
-        "Descriptive observations from the filtered pilot data."
+        "Executive intelligence signals",
+        "Key observations generated from the current filter selection."
     )
 
     top_asset = asset_summary.sort_values(
@@ -710,44 +867,80 @@ if page == "Command Overview":
         "requests", ascending=False
     ).iloc[0]
 
-    a, b = st.columns(2)
+    a, b, c = st.columns(3)
 
     with a:
-        st.markdown(f"""
-        <div class="insight">
-          <div class="insight-title">HIGHEST REQUEST VOLUME</div>
-          <div class="insight-body">
-            <b>{top_asset['asset_group']}</b> has
-            {int(top_asset['requests']):,} requests in the selected data.
-          </div>
-        </div>
-        """, unsafe_allow_html=True)
+        insight_card(
+            "HIGHEST REQUEST VOLUME",
+            f"{top_asset['asset_group']} leads the selected infrastructure groups with <b>{int(top_asset['requests']):,}</b> requests."
+        )
 
     with b:
-        st.markdown(f"""
-        <div class="insight">
-          <div class="insight-title">LEADING BOROUGH BY VOLUME</div>
-          <div class="insight-body">
-            <b>{top_borough['borough']}</b> has
-            {int(top_borough['requests']):,} requests in the selected data.
-          </div>
-        </div>
-        """, unsafe_allow_html=True)
+        insight_card(
+            "LEADING BOROUGH",
+            f"{top_borough['borough']} records the highest selected request volume with <b>{int(top_borough['requests']):,}</b> requests."
+        )
 
-    st.info(
-        "January 2024 pilot. 311 requests are public reports, "
-        "not independently verified infrastructure failures. "
-        "Priority scores indicate review priority, not failure probability."
+    with c:
+        insight_card(
+            "REVIEW LANDSCAPE",
+            f"<b>{int(medium_high)}</b> borough and asset combinations currently fall into Medium or High review categories."
+        )
+
+    heading(
+        "Request closure snapshot",
+        "Comparison of recorded closure and remaining requests."
     )
 
-# =====================================================
-# 2. INFRASTRUCTURE ANALYTICS
-# =====================================================
+    fig = go.Figure(
+        data=[
+            go.Pie(
+                labels=["Closed", "Not marked closed"],
+                values=[closed, open_count],
+                hole=.72,
+                marker=dict(
+                    colors=["#22D3EE", "#8B5CF6"],
+                    line=dict(color="#101A2D", width=4)
+                ),
+                textinfo="percent",
+                hovertemplate="%{label}: %{value:,}<extra></extra>"
+            )
+        ]
+    )
+
+    fig.update_layout(
+        annotations=[
+            dict(
+                text=f"<b>{closure_rate:.1f}%</b>",
+                x=.5,
+                y=.5,
+                font=dict(size=25, color="white"),
+                showarrow=False
+            )
+        ],
+        showlegend=True
+    )
+
+    st.plotly_chart(
+        chart_layout(fig, 340),
+        use_container_width=True
+    )
+
+    st.info(
+        "This dashboard analyses public service requests. Reports are not independently verified infrastructure failures. Priority scores represent relative review priority, not predicted failure probability."
+    )
+
+# =========================================================
+# 8. INFRASTRUCTURE ANALYTICS
+# =========================================================
 
 elif page == "Infrastructure Analytics":
 
-    st.markdown("## Infrastructure Analytics")
-    st.caption("Compare asset groups and explore request concentration.")
+    page_header(
+        "02 / ASSET INTELLIGENCE",
+        "Infrastructure Analytics",
+        "Explore asset-level demand, composition and borough distribution."
+    )
 
     summary = (
         filtered.groupby("asset_group")
@@ -759,28 +952,56 @@ elif page == "Infrastructure Analytics":
         .sort_values("total_requests", ascending=False)
     )
 
+    total = len(filtered)
+    groups = summary["asset_group"].nunique()
+
+    a, b, c = st.columns(3)
+
+    with a:
+        kpi("REQUESTS ANALYSED", f"{total:,}", "Current filter selection", "▦")
+
+    with b:
+        kpi("ASSET GROUPS", str(groups), "Infrastructure categories", "◈")
+
+    with c:
+        kpi("BOROUGHS COVERED", str(filtered["borough"].nunique()), "Geographic coverage", "◎")
+
+    heading(
+        "Asset composition",
+        "Share of reported infrastructure requests by asset category."
+    )
+
     fig = px.pie(
         summary,
         names="asset_group",
         values="total_requests",
-        hole=0.58,
-        title="Infrastructure request composition",
-        color_discrete_sequence=px.colors.qualitative.Bold
+        hole=.62,
+        color_discrete_sequence=[
+            "#8B5CF6", "#22D3EE", "#3B82F6",
+            "#F59E0B", "#10B981", "#EC4899"
+        ]
     )
+
     fig.update_traces(
         textposition="outside",
-        textinfo="percent+label"
+        textinfo="percent+label",
+        marker=dict(line=dict(color="#101A2D", width=3))
     )
-    st.plotly_chart(chart_layout(fig, 440), use_container_width=True)
+
+    st.plotly_chart(
+        chart_layout(fig, 470),
+        use_container_width=True
+    )
 
     heading(
-        "Borough × asset comparison",
-        "Compare the distribution of each infrastructure group across boroughs."
+        "Borough comparison",
+        "Compare infrastructure request volume across asset groups."
     )
 
     cross = (
         filtered.groupby(["borough", "asset_group"])
-        .size().reset_index(name="requests")
+        .size()
+        .reset_index(name="requests")
     )
 
     fig = px.bar(
@@ -789,32 +1010,68 @@ elif page == "Infrastructure Analytics":
         y="requests",
         color="asset_group",
         barmode="group",
-        title="Infrastructure requests by borough"
+        color_discrete_sequence=[
+            "#8B5CF6", "#22D3EE", "#3B82F6",
+            "#F59E0B", "#10B981", "#EC4899"
+        ]
     )
-    st.plotly_chart(chart_layout(fig, 460), use_container_width=True)
 
-    heading("Detailed asset summary", "Request counts in the selected dataset.")
-    st.dataframe(summary, use_container_width=True, hide_index=True)
+    st.plotly_chart(
+        chart_layout(fig, 470),
+        use_container_width=True
+    )
 
-# =====================================================
-# 3. GEOGRAPHIC INTELLIGENCE
-# =====================================================
+    heading(
+        "Asset-level performance",
+        "Detailed infrastructure request summary."
+    )
+
+    st.dataframe(
+        summary,
+        use_container_width=True,
+        hide_index=True
+    )
+
+# =========================================================
+# 9. GEOGRAPHIC INTELLIGENCE
+# =========================================================
 
 elif page == "Geographic Intelligence":
 
-    st.markdown("## Geographic Intelligence")
-    st.caption("Explore the spatial distribution of recorded infrastructure requests.")
+    page_header(
+        "03 / GEOSPATIAL INTELLIGENCE",
+        "Geographic Intelligence",
+        "Explore the geographic distribution of reported infrastructure requests."
+    )
 
-    geo = filtered.dropna(subset=["latitude", "longitude"]).copy()
+    geo = filtered.dropna(
+        subset=["latitude", "longitude"]
+    ).copy()
+
+    geo = geo[
+        geo["latitude"].between(40, 42)
+        & geo["longitude"].between(-75, -73)
+    ]
+
+    total_geo = len(geo)
+
+    a, b, c = st.columns(3)
+
+    with a:
+        kpi("VALID MAP POINTS", f"{total_geo:,}", "NYC-area coordinates", "◎")
+
+    with b:
+        kpi("BOROUGHS", str(geo["borough"].nunique()), "Represented on map", "⌖")
+
+    with c:
+        kpi("ASSET GROUPS", str(geo["asset_group"].nunique()), "Mapped categories", "◈")
+
+    heading(
+        "Infrastructure location intelligence",
+        "Geographic distribution of recorded service request locations."
+    )
 
     if not geo.empty:
-
-        geo = geo[
-            geo["latitude"].between(40, 42)
-            & geo["longitude"].between(-75, -73)
-        ]
-
-        st.metric("Requests with valid NYC-area coordinates", f"{len(geo):,}")
 
         if len(geo) > 12000:
             geo = geo.sample(12000, random_state=42)
@@ -827,39 +1084,41 @@ elif page == "Geographic Intelligence":
             hover_name="borough",
             hover_data=["complaint_type", "status"],
             zoom=9,
-            map_style="open-street-map",
-            height=650,
-            opacity=0.65,
-            title="Infrastructure request locations"
+            map_style="carto-darkmatter",
+            height=680,
+            opacity=.72,
+            color_discrete_sequence=[
+                "#A78BFA", "#22D3EE", "#60A5FA",
+                "#FBBF24", "#34D399", "#F472B6"
+            ]
         )
 
         fig.update_layout(
-            map_style="open-street-map",
+            map_style="carto-darkmatter",
             map_center={"lat": 40.7128, "lon": -74.0060},
             paper_bgcolor="rgba(0,0,0,0)",
             font_color="#E2E8F0",
-            margin=dict(l=0, r=0, t=50, b=0),
-            legend_title_text="Infrastructure group"
+            margin=dict(l=0, r=0, t=10, b=0),
+            legend_title_text="Asset group"
         )
 
-        st.plotly_chart(fig, use_container_width=True)
-
-        st.caption(
-            "Map points represent reported request locations, "
-            "not verified physical infrastructure defects."
+        st.plotly_chart(
+            fig,
+            use_container_width=True
         )
 
     else:
         st.warning("No valid coordinates are available under the current filters.")
 
     heading(
-        "Borough request heatmap",
-        "Compare request volume by borough and infrastructure group."
+        "Geographic demand matrix",
+        "Compare request concentrations across boroughs and asset groups."
     )
 
     cross = (
         filtered.groupby(["borough", "asset_group"])
-        .size().reset_index(name="requests")
+        .size()
+        .reset_index(name="requests")
     )
 
     heat = cross.pivot(
@@ -872,108 +1131,190 @@ elif page == "Geographic Intelligence":
         heat,
         text_auto=True,
         aspect="auto",
-        color_continuous_scale="Viridis",
-        title="Request concentration heatmap"
+        color_continuous_scale=[
+            "#101A2D", "#3730A3", "#8B5CF6", "#22D3EE"
+        ]
     )
-    st.plotly_chart(chart_layout(fig, 430), use_container_width=True)
 
-# =====================================================
-# 4. MAINTENANCE COMMAND CENTRE
-# =====================================================
+    st.plotly_chart(
+        chart_layout(fig, 430),
+        use_container_width=True
+    )
+
+    st.caption(
+        "Map points represent public service request locations, not verified physical infrastructure defects."
+    )
+
+# =========================================================
+# 10. MAINTENANCE COMMAND CENTRE
+# =========================================================
 
 elif page == "Maintenance Command Centre":
 
-    st.markdown("## Maintenance Command Centre")
-    st.caption("Ranked borough and infrastructure combinations for further review.")
-
-    if filtered_priority.empty:
-        st.warning("No priority records match these filters.")
-        st.stop()
-
-    queue = filtered_priority.copy().sort_values(
-        "priority_score", ascending=False
+    page_header(
+        "04 / MAINTENANCE INTELLIGENCE",
+        "Maintenance Command Centre",
+        "Ranked borough and infrastructure combinations for further operational review."
     )
 
-    high = (queue["priority_level"] == "High").sum()
-    medium = (queue["priority_level"] == "Medium").sum()
-    monitor = (queue["priority_level"] == "Monitor").sum()
+    if filtered_priority.empty:
+        st.warning("No priority records match the current filters.")
+        st.stop()
+
+    queue = filtered_priority.sort_values(
+        "priority_score",
+        ascending=False
+    ).copy()
+
+    high = int((queue["priority_level"] == "High").sum())
+    medium = int((queue["priority_level"] == "Medium").sum())
+    monitor = int((queue["priority_level"] == "Monitor").sum())
 
     a, b, c = st.columns(3)
 
     with a:
-        kpi("HIGH PRIORITY", str(high), "Review category")
+        kpi("HIGH PRIORITY", str(high), "Requires review", "🔴")
+
     with b:
-        kpi("MEDIUM PRIORITY", str(medium), "Review category")
+        kpi("MEDIUM PRIORITY", str(medium), "Review recommended", "🟠")
+
     with c:
-        kpi("MONITOR", str(monitor), "Review category")
+        kpi("MONITOR", str(monitor), "Continue monitoring", "🔵")
+
+    heading(
+        "Priority distribution",
+        "Relative review-priority scores across borough and infrastructure combinations."
+    )
+
+    chart_data = queue.sort_values("priority_score")
 
     fig = px.bar(
-        queue.sort_values("priority_score"),
+        chart_data,
         x="priority_score",
-        y="borough",
+        y="asset_group",
         color="priority_level",
         orientation="h",
-        hover_data=["asset_group", "total_requests", "open_requests"],
+        facet_row="borough",
         color_discrete_map={
             "High": "#F87171",
             "Medium": "#FBBF24",
-            "Monitor": "#38BDF8"
+            "Monitor": "#22D3EE"
         },
-        title="Relative maintenance review priority"
+        hover_data=[
+            "total_requests",
+            "open_requests",
+            "median_resolution_hours"
+        ]
     )
 
-    st.plotly_chart(chart_layout(fig, 520), use_container_width=True)
+    fig.update_layout(
+        height=max(520, len(queue) * 26),
+        showlegend=True
+    )
+
+    st.plotly_chart(
+        chart_layout(fig, max(520, len(queue) * 26)),
+        use_container_width=True
+    )
+
+    heading(
+        "Ranked maintenance review queue",
+        "Explore the highest scoring borough and asset combinations."
+    )
 
     display_cols = [
-        "borough", "asset_group", "total_requests",
-        "open_requests", "open_share",
-        "median_resolution_hours", "priority_score",
+        "borough",
+        "asset_group",
+        "total_requests",
+        "open_requests",
+        "open_share",
+        "median_resolution_hours",
+        "priority_score",
         "priority_level"
     ]
 
-    display_cols = [c for c in display_cols if c in queue.columns]
+    display_cols = [
+        col for col in display_cols
+        if col in queue.columns
+    ]
 
-    st.markdown("### Ranked review queue")
     st.dataframe(
-        queue[display_cols],
+        queue[display_cols].round(2),
         use_container_width=True,
-        hide_index=True
+        hide_index=True,
+        height=470
     )
 
     st.download_button(
-        "⬇ Download maintenance review queue",
+        "↓  EXPORT MAINTENANCE REVIEW QUEUE",
         queue[display_cols].to_csv(index=False).encode("utf-8"),
         "urbanpulse_maintenance_priority_queue.csv",
-        "text/csv"
+        "text/csv",
+        use_container_width=True
     )
+
+    heading(
+        "Scoring methodology",
+        "How the current relative review-priority framework is constructed."
+    )
+
+    x, y, z = st.columns(3)
+
+    with x:
+        insight_card(
+            "40% · REQUEST VOLUME",
+            "Measures the relative concentration of recorded service requests."
+        )
+
+    with y:
+        insight_card(
+            "30% · OPEN SHARE",
+            "Represents the relative share of requests not marked as closed."
+        )
+
+    with z:
+        insight_card(
+            "30% · MEDIAN DELAY",
+            "Uses recorded median resolution duration as one review signal."
+        )
 
     st.warning(
-        "The scoring weights and thresholds are provisional. "
-        "This is a relative review-priority framework, not a predictive "
-        "maintenance model or a measure of confirmed physical damage."
+        "The scoring weights and thresholds are provisional and data-dependent. The score is a relative review-priority indicator, not a predictive maintenance model or confirmed measure of physical infrastructure damage."
     )
 
-# =====================================================
-# 5. SERVICE PERFORMANCE
-# =====================================================
+# =========================================================
+# 11. SERVICE PERFORMANCE
+# =========================================================
 
 elif page == "Service Performance":
 
-    st.markdown("## Service Performance")
-    st.caption("Examine recorded request closure and resolution duration.")
+    page_header(
+        "05 / SERVICE INTELLIGENCE",
+        "Service Performance",
+        "Explore closure patterns and recorded resolution duration."
+    )
 
-    closed = int(closed_mask(filtered).sum())
     total = len(filtered)
+    closed = int(closed_mask(filtered).sum())
     not_closed = total - closed
+
+    closure_rate = closed / total * 100 if total else 0
 
     a, b, c = st.columns(3)
 
     with a:
-        kpi("TOTAL REQUESTS", f"{total:,}", "Selected records")
+        kpi("TOTAL REQUESTS", f"{total:,}", "Selected records", "▦")
+
     with b:
-        kpi("CLOSED", f"{closed:,}", "Marked closed")
+        kpi("CLOSED REQUESTS", f"{closed:,}", "Marked as closed", "✓")
+
     with c:
-        kpi("NOT MARKED CLOSED", f"{not_closed:,}", "Other statuses")
+        kpi("CLOSURE RATE", f"{closure_rate:.1f}%", "Recorded closure share", "◉")
+
+    heading(
+        "Resolution performance",
+        "Compare recorded resolution durations across infrastructure groups."
+    )
 
     valid = filtered[
         filtered["resolution_hours"].notna()
@@ -993,26 +1334,32 @@ elif page == "Service Performance":
             .sort_values("median_hours", ascending=False)
         )
 
-        heading(
-            "Median recorded resolution duration",
-            "Calculated from records with valid resolution duration."
-        )
-
         fig = px.bar(
             resolution,
             x="asset_group",
             y="median_hours",
             color="median_hours",
-            color_continuous_scale="Turbo",
-            text_auto=".1f",
-            title="Median resolution hours by asset group"
+            color_continuous_scale=[
+                "#312E81", "#8B5CF6", "#22D3EE"
+            ],
+            text_auto=".1f"
         )
+
+        fig.update_traces(
+            textposition="outside",
+            marker_line_width=0
+        )
+
         fig.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(chart_layout(fig, 420), use_container_width=True)
+
+        st.plotly_chart(
+            chart_layout(fig, 430),
+            use_container_width=True
+        )
 
         heading(
             "Resolution duration distribution",
-            "Box plots help reveal variation and unusually long durations."
+            "Explore the variation in recorded resolution durations."
         )
 
         fig = px.box(
@@ -1021,12 +1368,24 @@ elif page == "Service Performance":
             y="resolution_hours",
             color="asset_group",
             points=False,
-            title="Recorded resolution duration distribution"
+            color_discrete_sequence=[
+                "#8B5CF6", "#22D3EE", "#3B82F6",
+                "#F59E0B", "#10B981", "#EC4899"
+            ]
         )
-        fig.update_yaxes(type="log")
-        st.plotly_chart(chart_layout(fig, 460), use_container_width=True)
 
-        st.markdown("### Resolution performance table")
+        fig.update_yaxes(type="log")
+
+        st.plotly_chart(
+            chart_layout(fig, 470),
+            use_container_width=True
+        )
+
+        heading(
+            "Performance summary",
+            "Statistics calculated from valid recorded resolution durations."
+        )
+
         st.dataframe(
             resolution.round(2),
             use_container_width=True,
@@ -1034,63 +1393,60 @@ elif page == "Service Performance":
         )
 
     else:
-        st.warning("No valid resolution duration records in the current selection.")
+        st.warning("No valid resolution duration records in this selection.")
 
-    st.caption(
-        "Resolution duration is based on available recorded timestamps. "
-        "It should not be interpreted as the age of currently open requests."
+    st.info(
+        "Resolution duration is based on available recorded timestamps. It should not be interpreted as the age of currently open requests."
     )
 
-# =====================================================
-# 6. DATA QUALITY CENTRE
-# =====================================================
+# =========================================================
+# 12. DATA QUALITY CENTRE
+# =========================================================
 
 elif page == "Data Quality Centre":
 
-    st.markdown("## Data Quality Centre")
-    st.caption("Inspect completeness and reliability indicators for the selected data.")
+    page_header(
+        "06 / DATA GOVERNANCE",
+        "Data Quality Centre",
+        "Monitor completeness, missing values and selected dataset quality indicators."
+    )
 
     total = len(filtered)
 
+    def missing_count(column):
+        if column in filtered.columns:
+            return int(filtered[column].isna().sum())
+        return 0
+
     checks = {
-        "Missing created date": int(filtered["created_date"].isna().sum())
-        if "created_date" in filtered.columns else 0,
-
-        "Missing closed date": int(filtered["closed_date"].isna().sum())
-        if "closed_date" in filtered.columns else 0,
-
+        "Missing created date": missing_count("created_date"),
+        "Missing closed date": missing_count("closed_date"),
         "Missing coordinates": int(
             filtered[["latitude", "longitude"]].isna().any(axis=1).sum()
         ),
-
         "Invalid resolution duration": int(
             (filtered["resolution_hours"] < 0).sum()
         ),
-
-        "Missing descriptor": int(filtered["descriptor"].isna().sum())
-        if "descriptor" in filtered.columns else 0
+        "Missing descriptor": missing_count("descriptor")
     }
 
-    st.markdown("### Dataset health indicators")
+    heading(
+        "Dataset health indicators",
+        "A snapshot of the quality of the currently selected records."
+    )
+
+    valid_coordinates = total - checks["Missing coordinates"]
 
     a, b, c = st.columns(3)
 
     with a:
-        kpi("FILTERED RECORDS", f"{total:,}", "Records under current filters")
+        kpi("RECORDS ANALYSED", f"{total:,}", "Selected data rows", "▦")
 
     with b:
-        kpi(
-            "VALID COORDINATES",
-            f"{total - checks['Missing coordinates']:,}",
-            "Both coordinates present"
-        )
+        kpi("VALID COORDINATES", f"{valid_coordinates:,}", "Both coordinates present", "◎")
 
     with c:
-        kpi(
-            "MISSING CLOSED DATES",
-            f"{checks['Missing closed date']:,}",
-            "Closure timestamp unavailable"
-        )
+        kpi("MISSING CLOSED DATES", f"{checks['Missing closed date']:,}", "Unavailable closure timestamp", "◷")
 
     quality = pd.DataFrame([
         {
@@ -1102,54 +1458,77 @@ elif page == "Data Quality Centre":
         for name, count in checks.items()
     ])
 
-    st.dataframe(quality, use_container_width=True, hide_index=True)
+    heading(
+        "Quality assessment",
+        "Missing and invalid values identified in the filtered dataset."
+    )
+
+    st.dataframe(
+        quality,
+        use_container_width=True,
+        hide_index=True
+    )
 
     heading(
-        "Status distribution",
-        "Request status values present in the selected records."
+        "Request status monitoring",
+        "Distribution of status values in the selected data."
     )
 
-    status_data = (
-        filtered["status"].fillna("Missing")
-        .value_counts()
-        .reset_index()
-    )
-    status_data.columns = ["status", "requests"]
+    if "status" in filtered.columns:
 
-    fig = px.bar(
-        status_data,
-        x="status",
-        y="requests",
-        color="status",
-        title="Request status distribution"
-    )
-    st.plotly_chart(chart_layout(fig, 400), use_container_width=True)
+        status_data = (
+            filtered["status"]
+            .fillna("Missing")
+            .value_counts()
+            .reset_index()
+        )
+
+        status_data.columns = ["status", "requests"]
+
+        fig = px.bar(
+            status_data,
+            x="status",
+            y="requests",
+            color="requests",
+            color_continuous_scale=[
+                "#312E81", "#8B5CF6", "#22D3EE"
+            ],
+            text="requests"
+        )
+
+        fig.update_traces(textposition="outside")
+        fig.update_layout(coloraxis_showscale=False)
+
+        st.plotly_chart(
+            chart_layout(fig, 420),
+            use_container_width=True
+        )
 
     if "closure_status_mismatch" in filtered.columns:
+
         mismatch = filtered[
             filtered["closure_status_mismatch"].astype(str).str.lower()
             .isin(["true", "1"])
         ]
+
         st.metric(
             "Closure-status mismatches",
             f"{len(mismatch):,}"
         )
 
     st.info(
-        "Quality indicators describe the selected records. "
-        "Missing values do not automatically mean a request is invalid."
+        "Quality indicators describe the selected records. Missing values do not automatically mean a request is invalid."
     )
 
-# =====================================================
-# FOOTER
-# =====================================================
-
-st.divider()
+# =========================================================
+# 13. FOOTER
+# =========================================================
 
 st.markdown("""
-<div style="text-align:center;padding:15px;color:#71829E;">
-  <b style="color:#A5B4FC;">URBANPULSE</b><br>
-  Urban Infrastructure Failure Analysis & Maintenance Priority Intelligence<br>
-  <span style="font-size:11px;">JANUARY 2024 PILOT · DATA-DRIVEN REVIEW FRAMEWORK</span>
+<div class="footer">
+    <strong>URBANPULSE</strong><br>
+    URBAN INFRASTRUCTURE FAILURE ANALYSIS & MAINTENANCE PRIORITY INTELLIGENCE<br>
+    <span>NYC 311 OPEN DATA · JANUARY 2024 PILOT · DATA-DRIVEN REVIEW FRAMEWORK</span><br>
+    <span style="color:#586987;">Built for urban infrastructure intelligence and operational decision support.</span>
 </div>
 """, unsafe_allow_html=True)
