@@ -1,4 +1,3 @@
-
 import os
 import pandas as pd
 import streamlit as st
@@ -455,17 +454,68 @@ div[data-testid="stMetricValue"] {
 }
 
 /* ============================================================
-   TABLES
+   URBANPULSE | PREMIUM BLUE DATA TABLES
 ============================================================ */
 
 div[data-testid="stDataFrame"] {
-    border: 1px solid rgba(56,189,248,0.30);
-    border-radius: 10px;
-    overflow: hidden;
+    border: 1px solid rgba(56,189,248,0.48) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: #07172B !important;
+    box-shadow:
+        0 10px 28px rgba(0,0,0,0.28),
+        0 0 18px rgba(37,99,235,0.12) !important;
+    transition: all 0.3s ease;
+}
+
+div[data-testid="stDataFrame"]:hover {
+    border-color: rgba(56,189,248,0.75) !important;
+    box-shadow:
+        0 12px 32px rgba(0,0,0,0.32),
+        0 0 22px rgba(56,189,248,0.15) !important;
+}
+
+[data-testid="stTable"] {
+    background: #07172B !important;
+    border: 1px solid rgba(56,189,248,0.38) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+[data-testid="stTable"] table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+}
+
+[data-testid="stTable"] thead th {
+    background: #12345B !important;
+    color: #7DD3FC !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    border-bottom: 2px solid #2563EB !important;
+    padding: 13px 15px !important;
+}
+
+[data-testid="stTable"] tbody td {
+    background: #091B31 !important;
+    color: #E5F2FF !important;
+    border-bottom: 1px solid rgba(56,189,248,0.14) !important;
+    padding: 12px 15px !important;
+}
+
+[data-testid="stTable"] tbody tr:nth-child(even) td {
+    background: #0D2340 !important;
+}
+
+[data-testid="stTable"] tbody tr:hover td {
+    background: #153A65 !important;
+    color: #FFFFFF !important;
 }
 
 [data-testid="stCaptionContainer"] {
-    color: #C5D9E0 !important;
+    color: #A9C9E8 !important;
+    font-size: 11px !important;
 }
 
 .stRadio label,
