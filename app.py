@@ -1,4 +1,3 @@
-
 import os
 import pandas as pd
 import streamlit as st
@@ -198,40 +197,6 @@ div[data-testid="stMetricValue"] {
 
 hr {
     border-color: #25344C;
-}
-
-/* GLOBAL HIGH CONTRAST IMPROVEMENTS */
-
-.stApp,
-.stApp p,
-.stApp label,
-.stApp h1,
-.stApp h2,
-.stApp h3 {
-    color: #F8FAFC !important;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #101B30 !important;
-}
-
-[data-testid="stSidebar"] * {
-    color: #F1F5F9 !important;
-}
-
-.stCaption,
-[data-testid="stCaptionContainer"] {
-    color: #CBD5E1 !important;
-}
-
-[data-testid="stDataFrame"] {
-    border: 1px solid #34445D;
-    border-radius: 12px;
-}
-
-.stSelectbox label,
-.stMultiSelect label {
-    color: #FFFFFF !important;
 }
 
 </style>
