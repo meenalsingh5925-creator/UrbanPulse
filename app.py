@@ -7,6 +7,7 @@ import plotly.graph_objects as go
 
 # ============================================================
 # URBANPULSE | URBAN INFRASTRUCTURE INTELLIGENCE PLATFORM
+# DIGITAL TWIN EDITION
 # ============================================================
 
 st.set_page_config(
@@ -40,7 +41,7 @@ ASSET_COLORS = {
 }
 
 # ============================================================
-# PREMIUM SMART CITY DESIGN SYSTEM
+# DIGITAL TWIN CITY DESIGN SYSTEM
 # ============================================================
 
 st.markdown("""
@@ -48,14 +49,15 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --background: #080F1B;
-    --surface: #14263A;
-    --surface-light: #192F46;
-    --border: #31506C;
-    --cyan: #43DFFF;
+    --background: #06131F;
+    --surface: #10283A;
+    --surface-light: #15374A;
+    --border: #24566A;
+    --cyan: #39E6F5;
+    --teal: #20D6C0;
     --white: #FFFFFF;
-    --text: #D6E2EE;
-    --muted: #AFC1D3;
+    --text: #E2F0F5;
+    --muted: #A9C2CE;
 }
 
 html, body, [class*="css"] {
@@ -63,48 +65,58 @@ html, body, [class*="css"] {
     color: var(--text);
 }
 
+/* ========================================================
+   FULL WEBSITE BACKGROUND - DIGITAL TWIN CITY
+======================================================== */
+
 .stApp,
 [data-testid="stAppViewContainer"] {
-    background-color: #071321 !important;
+    background-color: #06131F !important;
 
     background-image:
         radial-gradient(
-            ellipse at 12% 8%,
-            rgba(0, 190, 255, 0.25),
-            transparent 35%
-        ),
-        radial-gradient(
-            ellipse at 88% 22%,
-            rgba(62, 90, 255, 0.20),
+            ellipse at 50% 12%,
+            rgba(0, 205, 190, 0.17),
             transparent 38%
         ),
         radial-gradient(
-            ellipse at 50% 100%,
-            rgba(0, 210, 190, 0.10),
-            transparent 42%
+            ellipse at 5% 42%,
+            rgba(0, 165, 220, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 95% 70%,
+            rgba(0, 220, 190, 0.11),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(15, 95, 125, 0.20),
+            transparent 45%
         ),
         linear-gradient(
-            rgba(35, 130, 180, 0.075) 1px,
+            rgba(37, 190, 190, 0.045) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(35, 130, 180, 0.075) 1px,
+            rgba(37, 190, 190, 0.045) 1px,
             transparent 1px
         ),
         linear-gradient(
-            135deg,
-            #091A2C,
-            #071321 55%,
-            #10233A
+            145deg,
+            #071A29 0%,
+            #06131F 48%,
+            #0B2635 100%
         ) !important;
 
     background-size:
         auto,
         auto,
         auto,
-        45px 45px,
-        45px 45px,
+        auto,
+        55px 55px,
+        55px 55px,
         auto !important;
 
     background-attachment: fixed !important;
@@ -117,7 +129,7 @@ html, body, [class*="css"] {
 }
 
 header[data-testid="stHeader"] {
-    background: rgba(8,15,27,.88);
+    background: rgba(5, 18, 29, 0.88);
 }
 
 .block-container {
@@ -126,9 +138,24 @@ header[data-testid="stHeader"] {
     max-width: 1600px;
 }
 
+/* ========================================================
+   SIDEBAR
+======================================================== */
+
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg,#0D1B2C,#091321);
-    border-right: 1px solid #29435D;
+    background:
+        radial-gradient(
+            ellipse at 20% 5%,
+            rgba(0, 195, 190, 0.10),
+            transparent 40%
+        ),
+        linear-gradient(
+            180deg,
+            #0C2433,
+            #071622
+        ) !important;
+
+    border-right: 1px solid #24566A;
 }
 
 [data-testid="stSidebar"] > div:first-child {
@@ -136,7 +163,7 @@ header[data-testid="stHeader"] {
 }
 
 [data-testid="stSidebar"] * {
-    color: #E8F2FC;
+    color: #E8F5FA;
 }
 
 .brand {
@@ -148,11 +175,11 @@ header[data-testid="stHeader"] {
 }
 
 .brand span {
-    color: #43DFFF !important;
+    color: #39E6F5 !important;
 }
 
 .brand-caption {
-    color: #A6B9CC !important;
+    color: #A9C2CE !important;
     font-size: 10px;
     letter-spacing: 2.4px;
     text-transform: uppercase;
@@ -160,7 +187,7 @@ header[data-testid="stHeader"] {
 }
 
 .sidebar-label {
-    color: #8CA8C2 !important;
+    color: #80B8C5 !important;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -168,48 +195,144 @@ header[data-testid="stHeader"] {
     margin-bottom: 10px;
 }
 
+/* ========================================================
+   PAGE HEADINGS
+======================================================== */
 
-/* =========================================
-   PREMIUM URBANPULSE PAGE HEADINGS
-========================================= */
-
-.hero {
-    background:
-        radial-gradient(circle at 90% 10%, rgba(33,212,253,.14), transparent 30%),
-        linear-gradient(110deg,#142F49,#102238);
-    border: 1px solid #315775;
-    border-radius: 16px;
-    padding: 28px 32px;
-    margin-bottom: 22px;
-    box-shadow: 0 12px 35px rgba(0,0,0,.20);
+.urban-hero {
     position: relative;
     overflow: hidden;
+    padding: 30px 34px;
+    margin-bottom: 25px;
+    border-radius: 17px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(20, 218, 204, 0.17),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 5% 100%,
+            rgba(0, 155, 220, 0.13),
+            transparent 45%
+        ),
+        linear-gradient(
+            120deg,
+            rgba(13, 47, 62, 0.97),
+            rgba(8, 29, 44, 0.97)
+        );
+
+    border: 1px solid rgba(57, 230, 245, 0.30);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.23),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-.hero-kicker {
-    color: #43DFFF !important;
+.urban-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 42%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            transparent 45%,
+            rgba(35, 214, 202, 0.045) 46%,
+            transparent 47%
+        );
+
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+.urban-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #20D6C0,
+        #39E6F5,
+        transparent
+    );
+
+    opacity: 0.75;
+}
+
+.urban-eyebrow {
+    color: #48E5DF !important;
     font-size: 10px;
-    letter-spacing: 2.5px;
     font-weight: 700;
+    letter-spacing: 2.6px;
     text-transform: uppercase;
-    margin-bottom: 9px;
+    margin-bottom: 12px;
 }
 
-.hero h1 {
+.urban-title {
     font-family: 'Space Grotesk', sans-serif;
-    color: #FFFFFF !important;
-    font-size: 31px;
-    letter-spacing: -1px;
-    margin: 0;
+    font-size: clamp(28px, 3vw, 39px);
     font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    color: #FFFFFF !important;
+    margin: 0;
 }
 
-.hero p {
-    color: #D0DFED !important;
-    font-size: 13px;
-    margin: 9px 0 0 0;
-    max-width: 750px;
+.urban-accent {
+    width: 76px;
+    height: 4px;
+    margin-top: 15px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #20D6C0,
+        #39E6F5
+    );
+
+    box-shadow: 0 0 14px rgba(57, 230, 245, 0.45);
 }
+
+.urban-description {
+    color: #C5DCE5 !important;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 850px;
+    margin-top: 14px;
+}
+
+.urban-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.urban-tag {
+    display: inline-block;
+    padding: 6px 11px;
+    border: 1px solid rgba(57, 230, 245, 0.23);
+    border-radius: 5px;
+    background: rgba(14, 91, 105, 0.20);
+    color: #9DEDF0 !important;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* ========================================================
+   SECTION HEADINGS
+======================================================== */
 
 .section-title {
     font-family: 'Space Grotesk', sans-serif;
@@ -220,23 +343,41 @@ header[data-testid="stHeader"] {
 }
 
 .section-subtitle {
-    color: #B7C9D9 !important;
+    color: #B8D0DA !important;
     font-size: 12px;
     margin-top: -8px;
     margin-bottom: 15px;
 }
 
+/* ========================================================
+   KPI CARDS
+======================================================== */
+
 .kpi-card {
-    background: linear-gradient(145deg,#192F46,#102136);
-    border: 1px solid #31506C;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(28, 208, 204, 0.10),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(19, 55, 72, 0.96),
+            rgba(10, 32, 47, 0.98)
+        );
+
+    border: 1px solid #286176;
     border-radius: 13px;
     padding: 17px 18px;
     min-height: 112px;
-    box-shadow: 0 7px 22px rgba(0,0,0,.16);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
 .kpi-label {
-    color: #C0D0DF !important;
+    color: #C4DCE5 !important;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -253,28 +394,38 @@ header[data-testid="stHeader"] {
 }
 
 .kpi-note {
-    color: #43DFFF !important;
+    color: #55E3DB !important;
     font-size: 10px;
     margin-top: 8px;
 }
 
+/* ========================================================
+   PANELS AND INSIGHTS
+======================================================== */
+
 .panel {
-    background: #14263A;
-    border: 1px solid #31506C;
+    background: rgba(14, 39, 55, 0.94);
+    border: 1px solid #286176;
     border-radius: 13px;
     padding: 18px;
 }
 
 .insight {
-    background: linear-gradient(110deg,#15334D,#11283D);
-    border-left: 3px solid #36D9FF;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(17, 62, 74, 0.95),
+            rgba(12, 39, 55, 0.95)
+        );
+
+    border-left: 3px solid #39E6F5;
     border-radius: 8px;
     padding: 15px 17px;
     margin: 10px 0;
 }
 
 .insight-title {
-    color: #43DFFF !important;
+    color: #55E3DB !important;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -283,21 +434,25 @@ header[data-testid="stHeader"] {
 }
 
 .insight-text {
-    color: #E5EDF5 !important;
+    color: #E5F1F5 !important;
     font-size: 13px;
     line-height: 1.6;
 }
 
+/* ========================================================
+   STREAMLIT METRICS
+======================================================== */
+
 div[data-testid="stMetric"] {
-    background: #14263A;
-    border: 1px solid #31506C;
+    background: rgba(15, 43, 59, 0.95);
+    border: 1px solid #286176;
     padding: 15px;
     border-radius: 12px;
 }
 
 div[data-testid="stMetricLabel"],
 div[data-testid="stMetricLabel"] p {
-    color: #C2D2E2 !important;
+    color: #C2DCE5 !important;
 }
 
 div[data-testid="stMetricValue"] {
@@ -305,17 +460,21 @@ div[data-testid="stMetricValue"] {
     font-family: 'Space Grotesk', sans-serif;
 }
 
+/* ========================================================
+   INPUTS AND FILTERS
+======================================================== */
+
 .stSelectbox label,
 .stMultiSelect label,
 .stTextInput label,
 .stSlider label {
-    color: #D4E2EF !important;
+    color: #D4EAF0 !important;
     font-size: 12px !important;
 }
 
 .stSelectbox div[data-baseweb="select"],
 .stMultiSelect div[data-baseweb="select"] {
-    background: #152B40;
+    background: #123246;
 }
 
 .stSelectbox div[data-baseweb="select"] *,
@@ -324,63 +483,84 @@ div[data-testid="stMetricValue"] {
 }
 
 .stTextInput input {
-    background: #14263A !important;
+    background: #102C40 !important;
     color: #FFFFFF !important;
-    border: 1px solid #385873 !important;
+    border: 1px solid #347087 !important;
 }
 
 .stTextInput input::placeholder {
-    color: #AFC1D3 !important;
+    color: #AFC8D2 !important;
 }
+
+/* ========================================================
+   BUTTONS
+======================================================== */
 
 .stButton button,
 .stDownloadButton button {
-    background: linear-gradient(100deg,#087FA9,#285FC2);
+    background: linear-gradient(
+        100deg,
+        #087F91,
+        #087FAD
+    );
+
     color: #FFFFFF !important;
-    border: 1px solid #3ABFEA;
+    border: 1px solid #39CFCF;
     border-radius: 8px;
     font-weight: 600;
 }
 
 .stButton button:hover,
 .stDownloadButton button:hover {
-    background: #126C91;
-    border-color: #63E5FF;
+    background: #0D8996;
+    border-color: #63E5E7;
     color: #FFFFFF !important;
 }
 
+/* ========================================================
+   TABLES AND DATAFRAMES
+======================================================== */
+
 div[data-testid="stDataFrame"] {
-    border: 1px solid #31506C;
+    border: 1px solid #286176;
     border-radius: 10px;
     overflow: hidden;
 }
 
 [data-testid="stCaptionContainer"] {
-    color: #B7C8D9 !important;
+    color: #B7CED8 !important;
 }
 
 .stRadio label,
 .stRadio p {
-    color: #E1ECF7 !important;
+    color: #E1EDF2 !important;
 }
 
+/* ========================================================
+   GENERAL TEXT AND ALERTS
+======================================================== */
+
 [data-testid="stMarkdownContainer"] p {
-    color: #D6E2EE;
+    color: #D6E8EE;
 }
 
 [data-testid="stAlert"] {
-    background: #142A40;
-    color: #F1F6FC;
-    border: 1px solid #31506C;
+    background: #123246;
+    color: #F1F8FA;
+    border: 1px solid #347087;
 }
 
 hr {
-    border-color: #31506C;
+    border-color: #28566A;
 }
+
+/* ========================================================
+   FOOTER
+======================================================== */
 
 .footer {
     text-align: center;
-    color: #A5B8CA !important;
+    color: #A5C2CD !important;
     font-size: 10px;
     letter-spacing: 1px;
     padding: 30px 0 5px 0;
@@ -472,10 +652,10 @@ def kpi_card(label, value, note=""):
     </div>
     """, unsafe_allow_html=True)
 
+
 def page_header(kicker, title, description):
     st.markdown(f"""
     <div class="urban-hero">
-
         <div class="urban-eyebrow">
             URBANPULSE / {kicker}
         </div>
@@ -492,68 +672,75 @@ def page_header(kicker, title, description):
             <span class="urban-tag">JANUARY 2024 DATA</span>
             <span class="urban-tag">URBAN INTELLIGENCE</span>
         </div>
-
     </div>
     """, unsafe_allow_html=True)
+
 
 def section(title, subtitle=None):
     st.markdown(
         f'<div class="section-title">{title}</div>',
         unsafe_allow_html=True
     )
+
     if subtitle:
         st.markdown(
             f'<div class="section-subtitle">{subtitle}</div>',
             unsafe_allow_html=True
         )
 
+
 def chart_style(fig, height=350):
     fig.update_layout(
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(10,24,40,0.65)",
+        plot_bgcolor="rgba(7,24,36,0.78)",
+
         font=dict(
             family="DM Sans",
-            color="#FFFFFF",
+            color="#E7F4F7",
             size=13
         ),
+
         title_font=dict(
             family="Space Grotesk",
             color="#FFFFFF",
             size=17
         ),
-        margin=dict(l=15, r=25, t=45, b=25),
+
+        margin=dict(l=15, r=35, t=45, b=35),
+
         legend=dict(
-            bgcolor="rgba(10,20,35,0.85)",
+            bgcolor="rgba(7,24,36,0.90)",
             font=dict(
-                color="#FFFFFF",
+                color="#E7F4F7",
                 size=12
             ),
-            title_font=dict(color="#43DFFF")
+            title_font=dict(color="#55E3DB")
         ),
+
         hoverlabel=dict(
-            bgcolor="#19334B",
+            bgcolor="#123B4C",
             font_color="#FFFFFF",
-            bordercolor="#43DFFF",
+            bordercolor="#39E6F5",
             font_size=13
         )
     )
 
     fig.update_xaxes(
-        title_font=dict(color="#FFFFFF", size=13),
-        tickfont=dict(color="#FFFFFF", size=12),
-        gridcolor="rgba(150,190,220,0.18)",
-        linecolor="#52718D",
-        zerolinecolor="#52718D",
+        title_font=dict(color="#E8F6F8", size=13),
+        tickfont=dict(color="#D8E9EE", size=12),
+        gridcolor="rgba(150,205,215,0.15)",
+        linecolor="#477386",
+        zerolinecolor="#477386",
         automargin=True
     )
 
     fig.update_yaxes(
-        title_font=dict(color="#FFFFFF", size=13),
-        tickfont=dict(color="#FFFFFF", size=12),
-        gridcolor="rgba(150,190,220,0.18)",
-        linecolor="#52718D",
-        zerolinecolor="#52718D",
+        title_font=dict(color="#E8F6F8", size=13),
+        tickfont=dict(color="#D8E9EE", size=12),
+        gridcolor="rgba(150,205,215,0.15)",
+        linecolor="#477386",
+        zerolinecolor="#477386",
         automargin=True
     )
 
@@ -566,6 +753,7 @@ def chart_style(fig, height=350):
     )
 
     return fig
+
 
 # ============================================================
 # SIDEBAR NAVIGATION
@@ -634,7 +822,7 @@ with st.sidebar:
 
     st.markdown("""
     <div style="font-size:10px;color:#B7C8D9;line-height:1.9;">
-        <b style="color:#43DFFF;">DATA SOURCE</b><br>
+        <b style="color:#55E3DB;">DATA SOURCE</b><br>
         NYC 311 Service Requests<br>
         Dataset: erm2-nwe9<br>
         Historical period: January 2024
@@ -697,36 +885,20 @@ if page == "City Command":
     c1, c2, c3, c4 = st.columns(4)
 
     with c1:
-        kpi_card(
-            "Infrastructure requests",
-            fmt_num(total),
-            "Filtered records"
-        )
+        kpi_card("Infrastructure requests", fmt_num(total), "Filtered records")
 
     with c2:
-        kpi_card(
-            "Open requests",
-            fmt_num(open_count),
-            "Not marked closed"
-        )
+        kpi_card("Open requests", fmt_num(open_count), "Not marked closed")
 
     with c3:
-        kpi_card(
-            "Closure rate",
-            fmt_pct(closure_rate),
-            "Based on request status"
-        )
+        kpi_card("Closure rate", fmt_pct(closure_rate), "Based on request status")
 
     with c4:
         categories = (
             filtered["asset_group"].nunique()
             if "asset_group" in filtered.columns else 0
         )
-        kpi_card(
-            "Asset categories",
-            str(categories),
-            "Infrastructure groups"
-        )
+        kpi_card("Asset categories", str(categories), "Infrastructure groups")
 
     section(
         "Operational overview",
@@ -953,7 +1125,7 @@ elif page == "Geospatial Intelligence":
             paper_bgcolor="rgba(0,0,0,0)",
             margin=dict(l=0, r=0, t=5, b=0),
             legend=dict(
-                bgcolor="rgba(10,20,35,.85)",
+                bgcolor="rgba(7,24,36,.90)",
                 font=dict(color="#FFFFFF")
             )
         )
@@ -1673,4 +1845,3 @@ st.markdown("""
     HISTORICAL NYC 311 DATA · JANUARY 2024
 </div>
 """, unsafe_allow_html=True)
-
